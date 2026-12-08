@@ -1,0 +1,42 @@
+name: Attach verified v0.2 APK to release
+on:
+  workflow_run:
+    workflows: ["Universal APK v0.2 (R13)"]
+    types: [completed]
+    branches: [universal]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: attach-v02-apk
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.id == 48142459673 && github.event.workflow_run.head_sha == 'e41a3b048ef7ab26274d398dcfc30c5130493bd8')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: '48142459673'
+      PIN: e41a3b048ef7ab26274d398dcfc30c5130493bd8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e41a3b048ef7ab26274d398dcfc30c5130493bd8
+          persist-credentials: false
+      - name: Verify successful exact APK build
+        run: |
+          set -euo pipefail
+          test "$(gh run view "$RUN" -R "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)" = success
+          test "$(gh run view "$RUN" -R "$GITHUB_REPOSITORY" --json headSha --jq .headSha)" = "$PIN"
+          mkdir -p dist
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n DroidVM-Universal-v0.2 -D dist
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          python3 scripts/universal/prepare-r13-host.py verify-apk dist/DroidVM-Universal-v0.2.apk
+          mv dist/SHA256SUMS.txt dist/APK-SHA256SUMS.txt
+      - name: Attach the new APK without replacing existing assets
+        run: |
+          set -euo pipefail
+          test "$(gh release view v0.2 -R "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)" = "$PIN"
+          gh release upload v0.2 dist/* -R "$GITHUB_REPOSITORY"
+          gh release view v0.2 -R "$GITHUB_REPOSITORY" --json url,assets
