@@ -23,8 +23,8 @@ O DxDiag de 8 de dezembro de 2026 registrou o adaptador VirtIO como GPU de hardw
 
 ## 3. Instalar o APK
 
-1. Entre nas [compilações do Universal](https://github.com/K9T7/DroidVM/actions?query=branch%3Auniversal) e escolha uma execução concluída com sucesso que contenha o artefato DroidVM-Universal-v0.1. Uma compilação em andamento ou com falha não é uma versão instalável. O GitHub pode exigir login.
-2. Extraia o ZIP e compare o SHA-256 do APK com SHA256SUMS.txt. Se usar Termux: `sha256sum DroidVM-Universal-v0.1.apk`. Instale somente o APK verificado. A versão usa assinatura de desenvolvimento; a chave pode variar entre compilações. Não desinstale uma versão funcional para contornar divergência de assinatura.
+1. Abra [Releases](https://github.com/K9T7/DroidVM/releases) e selecione v0.1 quando publicada. Baixe DroidVM-Universal-v0.1.apk e SHA256SUMS.txt. Caso ainda não esteja disponível, use o [artefato verificado](https://github.com/K9T7/DroidVM/actions/runs/48076157750/artifacts/16175411045), em ZIP (pode exigir login).
+2. Extraia o ZIP se estiver usando o artefato do CI e compare o SHA-256 do APK com SHA256SUMS.txt. Se usar Termux: `sha256sum DroidVM-Universal-v0.1.apk`. Instale somente o APK verificado. A versão usa assinatura de desenvolvimento; a chave pode variar entre compilações. Não desinstale uma versão funcional para contornar divergência de assinatura.
 3. Abra o DroidVM Universal e conclua a configuração original. Conceda root apenas se confiar na compilação. Se o setup falhar, pare o teste.
 4. Abra Settings > Graphics Center (Configurações > Central gráfica). Confira GPU, SoC, ARM64, Vulkan, RAM e dispositivos de virtualização visíveis. A exportação é liberada quando ARM64, Adreno e o arquivo incorporado são detectados. Isso não comprova aceleração real.
 

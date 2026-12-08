@@ -23,8 +23,8 @@ The December 8, 2026 DxDiag report recorded the loaded VirtIO hardware GPU (PCI 
 
 ## 3. Install the preview
 
-1. Open [Universal APK builds](https://github.com/K9T7/DroidVM/actions?query=branch%3Auniversal) and choose a successful run containing the artifact named DroidVM-Universal-v0.1. A running or failed build is not an APK release. GitHub may require login to download artifacts.
-2. Extract the ZIP and verify the APK SHA-256 against SHA256SUMS.txt (for example, use `sha256sum DroidVM-Universal-v0.1.apk` in Termux). Install only the verified APK. This preview is debug-signed; updates between builds may have different signing keys. Do not uninstall a working app to bypass a signature mismatch.
+1. Open [Releases](https://github.com/K9T7/DroidVM/releases) and select v0.1 when published. Download DroidVM-Universal-v0.1.apk and SHA256SUMS.txt. If unavailable, the [verified CI artifact](https://github.com/K9T7/DroidVM/actions/runs/48076157750/artifacts/16175411045) provides the APK as a ZIP (login may be required).
+2. Extract the ZIP if using the CI artifact, and verify the APK SHA-256 against SHA256SUMS.txt (for example, use `sha256sum DroidVM-Universal-v0.1.apk` in Termux). Install only the verified APK. This preview is debug-signed; updates between builds may have different signing keys. Do not uninstall a working app to bypass a signature mismatch.
 3. Launch DroidVM Universal, complete the normal upstream setup, and grant root only if you trust the build. If setup fails, stop here and use the upstream app.
 4. Open Settings > Graphics Center. Review GLES renderer, SoC, ARM64, Vulkan support, RAM and device-node visibility. Export is enabled only when an ARM64/Adreno renderer and the bundled disk are detected. This is a preliminary check, not a guarantee that the Windows driver will work.
 

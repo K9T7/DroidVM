@@ -18,13 +18,13 @@ This is the main achievement of R12. The full post-R12 rendering test, physical 
 
 | Option | File | Download |
 |---|---|---|
-| A — Modified Android app with R12 bundled | DroidVM-Universal-v0.1.apk | [APK build](https://github.com/K9T7/DroidVM/actions/runs/48076157750) |
+| A — Modified Android app with R12 bundled | DroidVM-Universal-v0.1.apk | [Releases — APK](https://github.com/K9T7/DroidVM/releases) |
 | B — Keep your current DroidVM | DroidVM-GPU-Setup.exe | [R12 driver release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
 | C — Manual Windows driver installation | DroidVM-GPU-driver.zip | [R12 driver release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
 
 **You do not need our modified APK to use R12.** The Windows driver is separate from the Android app.
 
-For option A, open the build link and download the artifact named `DroidVM-Universal-v0.1` once available. The ZIP includes the APK and SHA256SUMS.txt. Check the build and test status before installing. GitHub Actions artifacts may require login and have an expiration date. The APK is debug-signed; this is not a production release. For option B or C, use the exact R12 release above, not an arbitrary older build. Check its SHA256SUMS.txt. The standalone QCOW2 is exported from inside the modified app; it is not yet a separate release asset.
+For option A, use the [Releases page](https://github.com/K9T7/DroidVM/releases) and look for v0.1 and its APK asset. If the release has not appeared yet, use the [verified build artifact](https://github.com/K9T7/DroidVM/actions/runs/48076157750/artifacts/16175411045) (ZIP, login may be required). The release publication workflow also packages the standalone R12 installer and auxiliary QCOW2. Check SHA256SUMS.txt before installation. The APK is debug-signed, not production-signed. The driver also remains available in the [original R12 release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197).
 
 ## 3. Requirements and compatibility
 

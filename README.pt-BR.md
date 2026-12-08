@@ -18,13 +18,13 @@ Esse é o principal avanço da R12. Ainda falta repetir o teste completo de rend
 
 | Opção | Arquivo | Download |
 |---|---|---|
-| A — APK modificado com R12 incorporada | DroidVM-Universal-v0.1.apk | [Compilação do APK](https://github.com/K9T7/DroidVM/actions/runs/48076157750) |
+| A — APK modificado com R12 incorporada | DroidVM-Universal-v0.1.apk | [Releases — APK](https://github.com/K9T7/DroidVM/releases) |
 | B — Continuar usando o DroidVM original | DroidVM-GPU-Setup.exe | [Driver R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
 | C — Instalação manual do driver | DroidVM-GPU-driver.zip | [Driver R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
 
 **Não é obrigatório trocar seu DroidVM para usar a R12.** O driver Windows é independente do APK.
 
-Na opção A, abra a compilação e baixe o artefato `DroidVM-Universal-v0.1` quando estiver disponível. O ZIP inclui o APK e SHA256SUMS.txt. Confira a situação da compilação e dos testes antes de instalar. A versão usa assinatura de desenvolvimento e os artefatos do GitHub podem exigir login e expirar. Nas opções B/C, baixe a release R12 indicada e confira os checksums. O disco QCOW2 é exportado pelo APK e ainda não é um arquivo separado na aba Releases.
+Na opção A, abra a [página Releases](https://github.com/K9T7/DroidVM/releases) e procure a versão v0.1 e o arquivo APK. Se a publicação ainda não estiver disponível, use o [artefato verificado](https://github.com/K9T7/DroidVM/actions/runs/48076157750/artifacts/16175411045) (ZIP, pode exigir login). A publicação também reúne o instalador R12 independente e o QCOW2 auxiliar. Confira SHA256SUMS.txt antes da instalação. O APK utiliza assinatura de desenvolvimento. O driver também continua disponível na [release R12 original](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197).
 
 ## 3. Requisitos
 
