@@ -2,6 +2,11 @@ name: Universal APK
 on:
   push:
     branches: [universal]
+    paths-ignore:
+      - '.github/workflows/publish-universal-v01.yml'
+      - '.github/workflows/build.yml'
+      - 'README*.md'
+      - 'docs/**'
   workflow_dispatch:
 permissions:
   contents: read

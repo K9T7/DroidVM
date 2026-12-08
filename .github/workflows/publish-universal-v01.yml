@@ -1,0 +1,90 @@
+name: Publish Universal v0.1
+on:
+  push:
+    branches: [universal]
+    paths: ['.github/workflows/publish-universal-v01.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-universal-v01
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: K9T7/DroidVM
+      RUN: '48076157750'
+      PIN: ae05057cf581b6698d9045667a510f6ff7aa7be8
+      DRIVER_REPO: K9T7/droidvm-gpu-build
+      DRIVER_TAG: wingpu-a830-48029114197
+      DRIVER_PIN: 63df36a26dd114ee37f5b210edb3edc2a3e2cd5f
+    steps:
+      - name: Check successful build provenance
+        run: |
+          set -euo pipefail
+          test "$(gh run view "$RUN" -R "$REPO" --json conclusion --jq .conclusion)" = success
+          test "$(gh run view "$RUN" -R "$REPO" --json headSha --jq .headSha)" = "$PIN"
+          mkdir -p dist driver
+          gh run download "$RUN" -R "$REPO" -n DroidVM-Universal-v0.1 -D dist
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          mv dist/SHA256SUMS.txt APK-SHA256SUMS.txt
+      - name: Verify and collect the exact R12 installer
+        run: |
+          set -euo pipefail
+          refs=$(git ls-remote "https://github.com/$DRIVER_REPO.git" "refs/tags/$DRIVER_TAG" "refs/tags/$DRIVER_TAG^{}")
+          actual=$(printf '%s\n' "$refs" | awk '$2 ~ /\^\{\}$/ {print $1}')
+          if [ -z "$actual" ]; then actual=$(printf '%s\n' "$refs" | awk -v t="refs/tags/$DRIVER_TAG" '$2==t {print $1}'); fi
+          test "$actual" = "$DRIVER_PIN"
+          gh release download "$DRIVER_TAG" -R "$DRIVER_REPO" -D driver
+          (cd driver && tr -d '\r' < SHA256SUMS.txt > checksums.txt && sha256sum -c checksums.txt)
+          cp driver/DroidVM-GPU-Setup.exe driver/DroidVM-GPU-Uninstall.exe driver/DroidVM-GPU-driver.zip dist/
+      - name: Extract and verify the bundled auxiliary disk
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, zipfile
+          out=pathlib.Path("dist/Windows-GPU-R12.qcow2")
+          with zipfile.ZipFile("dist/DroidVM-Universal-v0.1.apk") as z:
+              p="assets/universal/"
+              data=z.read(p+out.name)
+              assert hashlib.sha256(data).hexdigest()==z.read(p+"Windows-GPU-R12.sha256").decode().strip()
+              assert b"63df36a26dd114ee37f5b210edb3edc2a3e2cd5f" in z.read(p+"Windows-GPU-R12.source.txt")
+              out.write_bytes(data)
+          PY
+          sudo apt-get update -q
+          sudo apt-get install -y qemu-utils
+          qemu-img check dist/Windows-GPU-R12.qcow2
+          (cd dist && sha256sum *.apk *.exe *.zip *.qcow2 > SHA256SUMS.txt)
+      - name: Publish original verified binaries without recompiling
+        run: |
+          set -euo pipefail
+          cat > RELEASE.md <<'EOF'
+          # DroidVM Universal v0.1 — R12
+          Unofficial downstream fork of [DroidVM](https://github.com/Droid-VM/DroidVM), originally created by [BigfootACA](https://github.com/BigfootACA) and the upstream community. R12 integrates graphics fixes proposed by [KhanhNguyen9872](https://github.com/KhanhNguyen9872); original driver credit belongs to the DroidVM team and anonymix007. See [full credits](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md).
+
+          ## Downloads
+          - DroidVM-Universal-v0.1.apk: modified Android application with R12 bundled.
+          - DroidVM-GPU-Setup.exe: standalone Windows ARM64 installer; no modified APK required.
+          - Windows-GPU-R12.qcow2: auxiliary installation disk extracted from the verified APK.
+          - DroidVM-GPU-driver.zip: manual Windows driver package.
+          - DroidVM-GPU-Uninstall.exe: driver removal.
+          - SHA256SUMS.txt: integrity checks for all assets.
+
+          ## Status / Situação
+          The Android APK compiled, passed the JVM unit tests and its signature and embedded disk were verified. Device testing of this APK is pending. In the existing REDMAGIC 10S Pro / Adreno 830 environment, Direct3D acceleration was enabled and the owner reported apparent resolution of UI artifacts after installing R12. Complete post-R12 hardware pixel validation and other GPU models are pending. Debug-signed APK; test-signed Windows driver, not WHQL. This is an experimental release, not universal compatibility.
+
+          O APK compilou e passou nos testes unitários. Ainda precisa de testes reais no aparelho. No ambiente de referência Adreno 830, o Direct3D está habilitado e houve relato de melhora visual com a R12. Faça backup antes da instalação. Windows não está incluído.
+
+          [Installation guide (English)](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md) | [Guia em português](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.pt-BR.md)
+
+          Exact sources: [APK](https://github.com/K9T7/DroidVM/tree/ae05057cf581b6698d9045667a510f6ff7aa7be8), [R12](https://github.com/K9T7/droidvm-gpu-build/tree/63df36a26dd114ee37f5b210edb3edc2a3e2cd5f). [APK CI](https://github.com/K9T7/DroidVM/actions/runs/48076157750) and [original R12 release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197). Original licenses and copyright notices apply.
+          EOF
+          if gh release view v0.1 -R "$REPO" >/dev/null 2>&1; then
+            echo "Release v0.1 already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create v0.1 dist/* -R "$REPO" --target "$PIN" --title "DroidVM Universal v0.1 | R12" --notes-file RELEASE.md --prerelease
+          gh release view v0.1 -R "$REPO" --json url,assets
