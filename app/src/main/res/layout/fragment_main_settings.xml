@@ -24,6 +24,14 @@
                 app:cc_collapsible="false">
 
                 <cn.classfun.droidvm.ui.widgets.row.TextRowWidget
+                    android:id="@+id/item_universal_gpu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:icon="@drawable/ic_memory"
+                    android:text="@string/universal_gpu_title"
+                    android:subtitle="@string/universal_gpu_summary" />
+
+                <cn.classfun.droidvm.ui.widgets.row.TextRowWidget
                     android:id="@+id/item_language"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

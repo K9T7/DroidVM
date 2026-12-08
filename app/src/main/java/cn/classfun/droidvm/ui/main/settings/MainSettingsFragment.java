@@ -181,6 +181,8 @@ public final class MainSettingsFragment extends MainBaseFragment {
         daemon = new DaemonHelper(ui);
         daemon.setOnRefreshDaemonStatus(this::onRefreshDaemonStatus);
         itemLanguage = view.findViewById(R.id.item_language);
+        view.findViewById(R.id.item_universal_gpu).setOnClickListener(v -> startActivity(
+            new Intent(requireContext(), cn.classfun.droidvm.ui.universal.GraphicsCenterActivity.class)));
         view.findViewById(R.id.item_webui).setOnClickListener(v -> startActivity(
             new Intent(requireContext(), cn.classfun.droidvm.ui.webui.WebUiActivity.class)));
         itemFeedback = view.findViewById(R.id.item_feedback);
@@ -244,8 +246,9 @@ public final class MainSettingsFragment extends MainBaseFragment {
         refreshUsbAcmPortsSummary();
         bindOnClick(itemUsbPassthrough, this::showUsbPassthrough);
         bindOnClick(itemUsbDevices, this::showUsbDevices);
-        bindOnChecked(itemAutoCheckUpdate, KEY_AUTO_CHECK_UPDATE, true);
-        bindOnClick(itemCheckUpdate, this::checkUpdate);
+        itemAutoCheckUpdate.setVisibility(GONE);
+        bindOnClick(itemCheckUpdate, () -> startActivity(new Intent(ACTION_VIEW,
+            Uri.parse("https://github.com/K9T7/DroidVM/tree/universal-official-r566"))));
         bindOnClick(itemPrivacy, this::showPrivacyPolicy);
         bindOnClick(itemApiManager, this::showApiManager);
         bindOnClick(itemHugepageReserve, this::showHugePageReserve);
@@ -667,7 +670,7 @@ public final class MainSettingsFragment extends MainBaseFragment {
 
     public static boolean isAutoCheckUpdateEnabled(@NonNull Context context) {
         var prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        return prefs.getBoolean(KEY_AUTO_CHECK_UPDATE, true);
+        return false; // The upstream updater must not replace the fork.
     }
 
     /**
