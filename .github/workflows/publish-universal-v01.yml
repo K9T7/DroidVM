@@ -80,11 +80,11 @@ jobs:
 
           [Installation guide (English)](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md) | [Guia em português](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.pt-BR.md)
 
-          Exact sources: [APK](https://github.com/K9T7/DroidVM/tree/ae05057cf581b6698d9045667a510f6ff7aa7be8), [R12](https://github.com/K9T7/droidvm-gpu-build/tree/63df36a26dd114ee37f5b210edb3edc2a3e2cd5f). [APK CI](https://github.com/K9T7/DroidVM/actions/runs/48076157750) and [original R12 release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197). Original licenses and copyright notices apply.
+          Exact sources: [APK](https://github.com/K9T7/DroidVM/tree/ae05057cf581b6698d9045667a510f6ff7aa7be8), [R12](https://github.com/K9T7/droidvm-gpu-build/tree/63df36a26dd114ee37f5b210edb3edc2a3e2cd5f). [APK CI](https://github.com/K9T7/DroidVM/actions/runs/48076157750) and [original R12 release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197). Original licenses and copyright notices apply. The release tag identifies the publication workflow revision; the exact binary source commits are linked above.
           EOF
           if gh release view v0.1 -R "$REPO" >/dev/null 2>&1; then
             echo "Release v0.1 already exists; refusing to overwrite."
             exit 1
           fi
-          gh release create v0.1 dist/* -R "$REPO" --target "$PIN" --title "DroidVM Universal v0.1 | R12" --notes-file RELEASE.md --prerelease
+          gh release create v0.1 dist/* -R "$REPO" --target "$GITHUB_SHA" --title "DroidVM Universal v0.1 | R12" --notes-file RELEASE.md --prerelease
           gh release view v0.1 -R "$REPO" --json url,assets
