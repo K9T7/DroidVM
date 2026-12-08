@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           APK=app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='cn.classfun.droidvm.universal'"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -F "package: name='cn.classfun.droidvu'"
           python3 - "$APK" <<'PY'
           import sys, zipfile, hashlib
           with zipfile.ZipFile(sys.argv[1]) as z:
@@ -61,12 +61,17 @@ jobs:
               assert b"63df36a26dd114ee37f5b210edb3edc2a3e2cd5f" in z.read(root+"Windows-GPU-R12.source.txt")
           PY
           mkdir -p dist
-          cp "$APK" dist/DroidVM-Universal-preview.apk
-          (cd dist && sha256sum DroidVM-Universal-preview.apk > SHA256SUMS.txt)
+          cp "$APK" dist/DroidVM-Universal-v0.1.apk
+          (cd dist && sha256sum DroidVM-Universal-v0.1.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: DroidVM-Universal-preview
+          name: DroidVM-Universal-v0.1
           path: dist/
           if-no-files-found: error
       - name: Run upstream JVM unit tests
         run: ./gradlew :app:testDebugUnitTest
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: unit-test-report
+          path: app/build/reports/tests/testDebugUnitTest

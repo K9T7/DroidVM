@@ -83,7 +83,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "cn.classfun.droidvm.universal"
+        applicationId = "cn.classfun.droidvu"
         minSdk = 33
         targetSdk = 37
         versionCode = generatedVersionCode

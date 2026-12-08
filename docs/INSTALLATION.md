@@ -13,12 +13,12 @@
 
 1. Shut down Windows fully (not suspend or saved state). Stop all VMs and the original DroidVM daemon via its Settings page.
 2. Export the original configuration, and copy the Windows QCOW2 and any UEFI variable files to safe storage with the VM stopped. Make sure the backup is independently readable. Record the current driver and GPU settings.
-3. Keep the original app installed. The preview uses a different package ID but root daemon isolation is unverified; never run the original and the fork at the same time. Do not load unfamiliar kernel modules or copy host libraries across versions. A backup is essential, not optional for a valuable VM.
+3. Keep the original app installed. The new package ID is cn.classfun.droidvu; if the earlier development build was installed, stop its daemon and back up its data before switching. The preview uses a different package ID but root daemon isolation is unverified; never run the original and the fork at the same time. Do not load unfamiliar kernel modules or copy host libraries across versions. A backup is essential, not optional for a valuable VM.
 
 ## 3. Install the preview
 
-1. Open [Universal APK builds](https://github.com/K9T7/DroidVM/actions?query=branch%3Auniversal) and choose a successful run containing the artifact named DroidVM-Universal-preview. A running or failed build is not an APK release. GitHub may require login to download artifacts.
-2. Extract the ZIP and verify the APK SHA-256 against SHA256SUMS.txt (for example, use `sha256sum DroidVM-Universal-preview.apk` in Termux). Install only the verified APK. This preview is debug-signed; updates between builds may have different signing keys. Do not uninstall a working app to bypass a signature mismatch.
+1. Open [Universal APK builds](https://github.com/K9T7/DroidVM/actions?query=branch%3Auniversal) and choose a successful run containing the artifact named DroidVM-Universal-v0.1. A running or failed build is not an APK release. GitHub may require login to download artifacts.
+2. Extract the ZIP and verify the APK SHA-256 against SHA256SUMS.txt (for example, use `sha256sum DroidVM-Universal-v0.1.apk` in Termux). Install only the verified APK. This preview is debug-signed; updates between builds may have different signing keys. Do not uninstall a working app to bypass a signature mismatch.
 3. Launch DroidVM Universal, complete the normal upstream setup, and grant root only if you trust the build. If setup fails, stop here and use the upstream app.
 4. Open Settings > Graphics Center. Review GLES renderer, SoC, ARM64, Vulkan support, RAM and device-node visibility. Export is enabled only when an ARM64/Adreno renderer and the bundled disk are detected. This is a preliminary check, not a guarantee that the Windows driver will work.
 

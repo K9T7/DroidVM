@@ -15,7 +15,7 @@ The goal is portable Windows ARM64 graphics acceleration, not a claim of support
 Older R1–R11 experimental branches and artifacts are deliberately excluded from the app pipeline. They remain in Git history for attribution, reproducibility and rollback. R12 includes earlier changes required to reproduce the successful build; do not remove them without regression tests. No force-push or deletion was performed.
 
 ## Implemented in this preview
-* New app identity cn.classfun.droidvm.universal; Settings > Graphics Center.
+* New app identity cn.classfun.droidvu; Settings > Graphics Center.
 * Local GLES renderer, SoC, ABI, memory, Vulkan feature and visible device-node report. No privileged writes.
 * Bundles a QCOW2 created from the exact signed R12 Windows installer. CI checks the source tag and the publisher checksum, then validates the disk with qemu-img check/compare. APK and embedded disk have SHA256 checks.
 * Export using Android Storage Access Framework. No Termux required to prepare the installer disk.
@@ -49,3 +49,6 @@ Run `bash scripts/universal/prepare-r12.sh`, then `./gradlew :app:assembleDebug`
 - P2: Compile separate guest GPU profiles from actual Mesa chip table, report real capabilities, validate on Adreno 750/825/829/840; do not spoof names or capabilities.
 - P3: Signed update manifest, persistent signing, Windows guest agent opt-in setup and automated diagnostics; separate Mali/Xclipse backend feasibility.
 - P4: Publish tested device matrix, performance data, known issues and full corresponding source.
+
+## Package identity correction
+The first development build compiled but 3 of 567 JVM tests failed on Unix socket path length and exact path expectations. The package identifier is shortened to `cn.classfun.droidvu` (same length as upstream, distinct identity) to preserve the original socket budget; the exact-path assertions are updated without relaxing the original length limits. The new build must pass the tests before being considered ready for device validation. If the earlier `cn.classfun.droidvm.universal` build was installed, stop its daemon and back up its data; the new APK is a distinct package and will not update it in place. The distributed filename is `DroidVM-Universal-v0.1.apk`.

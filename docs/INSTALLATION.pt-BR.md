@@ -13,12 +13,12 @@
 
 1. Desligue o Windows completamente. Não use suspensão. Pare todas as VMs e o daemon do aplicativo original nas configurações.
 2. Exporte a configuração e copie o disco QCOW2 do Windows e os arquivos de variáveis UEFI para um local seguro, com a VM desligada. Verifique se a cópia pode ser lida. Anote as configurações atuais e a versão do driver.
-3. Não desinstale o DroidVM original. Embora o fork tenha outro identificador Android, o isolamento dos daemons root ainda não foi testado. Nunca execute ambos simultaneamente. Não carregue módulos de kernel desconhecidos nem troque bibliotecas nativas de versões diferentes.
+3. Não desinstale o DroidVM original. O novo identificador é cn.classfun.droidvu; se instalou a compilação anterior, pare o daemon dela e faça backup antes de mudar. Embora o fork tenha outro identificador Android, o isolamento dos daemons root ainda não foi testado. Nunca execute ambos simultaneamente. Não carregue módulos de kernel desconhecidos nem troque bibliotecas nativas de versões diferentes.
 
 ## 3. Instalar o APK
 
-1. Entre nas [compilações do Universal](https://github.com/K9T7/DroidVM/actions?query=branch%3Auniversal) e escolha uma execução concluída com sucesso que contenha o artefato DroidVM-Universal-preview. Uma compilação em andamento ou com falha não é uma versão instalável. O GitHub pode exigir login.
-2. Extraia o ZIP e compare o SHA-256 do APK com SHA256SUMS.txt. Se usar Termux: `sha256sum DroidVM-Universal-preview.apk`. Instale somente o APK verificado. A versão usa assinatura de desenvolvimento; a chave pode variar entre compilações. Não desinstale uma versão funcional para contornar divergência de assinatura.
+1. Entre nas [compilações do Universal](https://github.com/K9T7/DroidVM/actions?query=branch%3Auniversal) e escolha uma execução concluída com sucesso que contenha o artefato DroidVM-Universal-v0.1. Uma compilação em andamento ou com falha não é uma versão instalável. O GitHub pode exigir login.
+2. Extraia o ZIP e compare o SHA-256 do APK com SHA256SUMS.txt. Se usar Termux: `sha256sum DroidVM-Universal-v0.1.apk`. Instale somente o APK verificado. A versão usa assinatura de desenvolvimento; a chave pode variar entre compilações. Não desinstale uma versão funcional para contornar divergência de assinatura.
 3. Abra o DroidVM Universal e conclua a configuração original. Conceda root apenas se confiar na compilação. Se o setup falhar, pare o teste.
 4. Abra Settings > Graphics Center (Configurações > Central gráfica). Confira GPU, SoC, ARM64, Vulkan, RAM e dispositivos de virtualização visíveis. A exportação é liberada quando ARM64, Adreno e o arquivo incorporado são detectados. Isso não comprova aceleração real.
 
