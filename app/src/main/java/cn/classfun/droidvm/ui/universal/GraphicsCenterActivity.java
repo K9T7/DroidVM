@@ -64,6 +64,8 @@ public final class GraphicsCenterActivity extends AppCompatActivity {
         line("Read-only host detection. A detected device node does not prove permission or working virtualization.");
         report = line("Detecting host...");
         refresh = button("Refresh compatibility", v -> probe());
+        if (cn.classfun.droidvm.lib.utils.AssetUtils.checkAssetsExists(this, "universal/R13-host-receipt.txt"))
+            line("R13 host runtime is bundled and installed by normal DroidVM setup. No Termux required. Experimental Adreno 830 profile; stop the VM before changing RAM. If startup is refused, stop and restart the daemon. The Windows R12 driver still needs a one-time install in each Windows guest.");
         line("Windows GPU R12: DXVK/Triton min10float fixes, safe D3D11 capabilities and Adreno 830 guest profile. Other Adreno devices are experimental. Non-Adreno GPU acceleration is not supported by this package.");
         export = button("Export Windows GPU R12 disk", v -> confirmExport());
         export.setEnabled(false);

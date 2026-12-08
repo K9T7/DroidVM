@@ -1,5 +1,7 @@
 # Instalação e validação (Português do Brasil)
 
+**Novos usuários da v0.2:** [Instalação simplificada R13](R13.md), sem Termux. O tutorial R12 abaixo continua válido para instalar o driver no Windows.
+
 > **Fork não oficial e experimental.** Leia os [créditos](CREDITS.md) e as [limitações técnicas](UNIVERSAL.md). Não substitua uma VM funcional só para experimentar esta versão.
 
 ## Aceleração gráfica no Windows — avanço da R12

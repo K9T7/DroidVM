@@ -27,6 +27,12 @@ AGP Status: Enabled
 
 DxDiag reports a virtual adapter and advertised capabilities, not physical GPU utilization. The aggregate feature-level list is not a direct measurement of D3D11 caps. Hardware video decode is unknown. The earlier basic D3D11 pixel test passed before R12, while Direct2D blending failed; the full post-R12 pixel test is pending. No performance improvement in FPS has been measured here.
 
+## R13 — reference runtime
+
+Before R13, 4 GiB with SimpleFB off booted; 8 GiB showed a black screen. The exact R13 binary was installed with matching SHA-256 (123a0a757806e0d00db3ad4f461c7cf4b83b89bc40d03519f842a4596f6469db), preserving the wrapper and previous executable. An initial admission refusal was resolved by restarting the daemon; the owner reported the 8 GiB start worked. No negotiation log or full post-R12 pixel test provided. The new bundled APK uses normal extraction, not the reference custom wrapper; its installation and touch/input need validation on-device. No FPS or universal device claim.
+
+[Successful R13 build](https://github.com/K9T7/droidvm-meta-repo/actions/runs/48117058474) · [Quick start](R13.md)
+
 ## Build verification
 
 - [R12 driver build](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48029114197): success.
@@ -38,4 +44,4 @@ DxDiag reports a virtual adapter and advertised capabilities, not physical GPU u
 
 Use the [installation guide](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md). Record the app/driver revision, GPU, Android/kernel, hypervisor, guest RAM and display/backend settings. Run DxDiag and the hardware pixel test, then test the desktop UI and cold reboot. Record hardware and WARP separately, and collect the original logs. For performance comparisons keep the same VM resolution, power mode, workload and duration. Screenshots should show only the relevant window; remove device identifiers, accounts, paths, notifications and unrelated personal data. Do not upload complete private logs.
 
-For a reproducible report include results in the compatibility or bug report template. Until Issues are enabled, use a local copy of the template rather than filing fork-specific bugs upstream.
+For a reproducible report include results in the compatibility or bug report template. Use the fork's Issues for downstream bugs.

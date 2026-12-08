@@ -1,4 +1,6 @@
-# DroidVM Universal — development preview 0.1
+# DroidVM Universal — v0.2 R13
+
+[R13 quick start](R13.md). The v0.2 candidate integrates R13 CrosVM, R3 gfxstream/vnc and R5 renderer at build time; normal setup extracts the host. The v0.1 details below describe the previous release. Full candidate device validation remains pending.
 
 Unofficial fork of [Droid-VM/DroidVM](https://github.com/Droid-VM/DroidVM), based on 5412389651e3077bbac2614c1f8ab269d2d97c4a.
 The goal is portable Windows ARM64 graphics acceleration, not a claim of support for every device.

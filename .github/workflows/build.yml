@@ -1,11 +1,12 @@
-name: Universal APK
+name: Universal APK v0.2 (R13)
 on:
   push:
     branches: [universal]
     paths-ignore:
       - '.github/workflows/publish-universal-v01.yml'
-      - '.github/workflows/build.yml'
+      - '.github/workflows/publish-universal-v02.yml'
       - 'README*.md'
+      - 'CHANGELOG.md'
       - 'docs/**'
   workflow_dispatch:
 permissions:
@@ -44,6 +45,11 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y qemu-utils dosfstools mtools
           bash scripts/universal/prepare-r12.sh
+      - name: Integrate pinned R13 host into first-run setup
+        run: |
+          set -euo pipefail
+          curl -fL --retry 4 'https://github.com/K9T7/droidvm-meta-repo/releases/download/r13-apk-host/R13-APK-host-arm64.tar.gz' -o /tmp/r13-host.tar.gz
+          python3 scripts/universal/prepare-r13-host.py prepare /tmp/r13-host.tar.gz
       - name: Build installable development APK
         run: |
           chmod +x gradlew
@@ -65,12 +71,13 @@ jobs:
               assert h.hexdigest()==expected
               assert b"63df36a26dd114ee37f5b210edb3edc2a3e2cd5f" in z.read(root+"Windows-GPU-R12.source.txt")
           PY
+          python3 scripts/universal/prepare-r13-host.py verify-apk "$APK"
           mkdir -p dist
-          cp "$APK" dist/DroidVM-Universal-v0.1.apk
-          (cd dist && sha256sum DroidVM-Universal-v0.1.apk > SHA256SUMS.txt)
+          cp "$APK" dist/DroidVM-Universal-v0.2.apk
+          (cd dist && sha256sum DroidVM-Universal-v0.2.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: DroidVM-Universal-v0.1
+          name: DroidVM-Universal-v0.2
           path: dist/
           if-no-files-found: error
       - name: Run upstream JVM unit tests

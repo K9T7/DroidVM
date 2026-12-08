@@ -2,13 +2,19 @@
 
 ![DroidVM Universal — unofficial fork](docs/media/banner.svg)
 
-**Windows 11 ARM64 no Android com aceleração gráfica de hardware aprimorada pela R12.**
+**Windows 11 ARM64 no Android com correções gráficas R12 e pool gráfico automático R13.**
 
 [English](https://github.com/K9T7/DroidVM/blob/universal/README.md) | [Guia completo de instalação](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.pt-BR.md) | [Créditos](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md) | [Documentação técnica](https://github.com/K9T7/DroidVM/blob/universal/docs/UNIVERSAL.md)
 
 > **Fork não oficial do [DroidVM](https://github.com/Droid-VM/DroidVM), criado originalmente por [BigfootACA](https://github.com/BigfootACA) e desenvolvido pela comunidade Droid-VM.** Nosso trabalho é de integração, adaptação, testes e empacotamento. Não somos os criadores do motor de virtualização nem dos drivers originais.
 
-## Baixar v0.1
+## v0.2 — Pool gráfico automático (R13)
+
+[**Baixar pela página da v0.2**](https://github.com/K9T7/DroidVM/releases/tag/v0.2) · [**Instalação simplificada**](https://github.com/K9T7/DroidVM/blob/universal/docs/R13.md)
+
+O CrosVM R13 negocia o endereço e tamanho reais do pool a cada inicialização. No REDMAGIC 10S Pro de referência, o usuário relatou sucesso com 8 GB após reiniciar o daemon. O ZIP separado exige a base R3 exata. O APK integrado em compilação instala o runtime pelo assistente normal e inclui o disco R12: não exige Termux. O APK completo ainda precisa de validação em aparelho; será disponibilizado somente após as verificações de build.
+
+## Versão anterior — v0.1
 
 [**Baixar APK — Android (149,2 MB)**](https://github.com/K9T7/DroidVM/releases/download/v0.1/DroidVM-Universal-v0.1.apk)
 
@@ -78,10 +84,11 @@ A R12 limita deliberadamente recursos D3D11 incompatíveis para evitar corrupç�
 | Componente | Alterações |
 |---|---|
 | Driver Windows | Adaptações A830, integração de correções Direct2D/WinUI/DWM, precisão min10float, atributos inteiros, capacidades gráficas e limpeza de cache |
+| Runtime R13 | Negociação dinâmica do pool via feature 7; APK integrado experimental |
 | Aplicativo Android | Central gráfica com detecção de hardware e exportação do disco R12 integrado |
 | Distribuição | Código com revisões fixadas, checksums, compilação automatizada e documentação |
 
-A primeira versão mantém o runtime Android original, sem instalar automaticamente as bibliotecas experimentais R5. Instalação automática dentro do Windows, outros perfis de GPU e assinatura de produção permanecem no planejamento.
+A v0.1 mantém o runtime original. O APK candidato v0.2 integra CrosVM R13, bibliotecas gfxstream/vnc da R3 e renderizador R5 ao assistente normal. Instalação automática dentro do Windows, outros perfis de GPU e assinatura de produção permanecem no planejamento.
 
 ## 7. Créditos, código-fonte e licença
 
@@ -96,7 +103,7 @@ As licenças e os direitos autorais originais são preservados. Consulte LICENSE
 
 ## 8. Compilar ou reportar problemas
 
-Siga o [guia completo](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.pt-BR.md) para preparar o ambiente e compilar a branch universal. Para erros exclusivos do fork, utilize [nossas issues](https://github.com/K9T7/DroidVM/issues) (ativação pelo proprietário pendente; modelos prontos). Para problemas reproduzidos no projeto original, utilize as [issues oficiais](https://github.com/Droid-VM/DroidVM/issues). Informe aparelho, GPU, kernel, configuração da VM, versão do APK/driver e resultados dos testes, sem divulgar dados pessoais.
+Siga o [guia completo](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.pt-BR.md) para preparar o ambiente e compilar a branch universal. Para erros exclusivos do fork, utilize [nossas issues](https://github.com/K9T7/DroidVM/issues) (modelos disponíveis). Para problemas reproduzidos no projeto original, utilize as [issues oficiais](https://github.com/Droid-VM/DroidVM/issues). Informe aparelho, GPU, kernel, configuração da VM, versão do APK/driver e resultados dos testes, sem divulgar dados pessoais.
 
 ---
 [Organização dos repositórios](https://github.com/K9T7/DroidVM/blob/universal/docs/BRANCHES.md) · [Assinatura permanente](https://github.com/K9T7/DroidVM/blob/universal/docs/SIGNING.md) · [Segurança](https://github.com/K9T7/DroidVM/blob/universal/SECURITY.md)

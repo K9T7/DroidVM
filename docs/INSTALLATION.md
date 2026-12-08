@@ -1,5 +1,7 @@
 # Installation and verification (English)
 
+**New v0.2 users:** [R13 quick start](R13.md) — integrated APK candidate, no Termux. This detailed v0.1/R12 guide remains valid for guest installation.
+
 > Experimental downstream fork. Read [credits](CREDITS.md) and [technical limitations](UNIVERSAL.md) first. Do not replace a working VM merely to test the preview.
 
 ## Windows hardware graphics acceleration — R12 milestone

@@ -2,13 +2,19 @@
 
 ![DroidVM Universal — unofficial fork](docs/media/banner.svg)
 
-**Windows 11 ARM64 on Android with improved hardware graphics acceleration (R12).**
+**Windows 11 ARM64 on Android with R12 graphics fixes and R13 automatic GPU pool negotiation.**
 
 [Português (Brasil)](https://github.com/K9T7/DroidVM/blob/universal/README.pt-BR.md) | [Installation guide](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md) | [Credits](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md) | [Technical details](https://github.com/K9T7/DroidVM/blob/universal/docs/UNIVERSAL.md)
 
 > **Unofficial fork of [DroidVM](https://github.com/Droid-VM/DroidVM), originally created by [BigfootACA](https://github.com/BigfootACA) and developed by the Droid-VM community.** This project integrates and packages existing work; it is not a new virtualization engine or an official release.
 
-## Download v0.1
+## v0.2 — R13 Dynamic GPU Pool
+
+[**Get v0.2 from Releases**](https://github.com/K9T7/DroidVM/releases/tag/v0.2) · [**Easy setup / quick start**](https://github.com/K9T7/DroidVM/blob/universal/docs/R13.md)
+
+The R13 host negotiates the actual pool address and size at boot. The reference Adreno 830 owner reported a successful 8 GiB boot after daemon restart. The separate ZIP is for existing exact R3 hosts only. The integrated APK candidate is built to install the host through normal Android setup and includes the R12 Windows driver disk; no Termux is needed. The complete APK still requires device validation and will be available only after build checks pass.
+
+## Previous release — v0.1
 
 [**Download APK — Android (149.2 MB)**](https://github.com/K9T7/DroidVM/releases/download/v0.1/DroidVM-Universal-v0.1.apk)
 
@@ -78,10 +84,11 @@ A GPU label and enabled flags are evidence of driver setup, not proof that all G
 | Component | Downstream changes |
 |---|---|
 | Windows driver R12 | Adreno 830 adaptations, backported Direct2D/WinUI/DWM shader fixes, integer vertex signature handling, min10float normalization, conservative capabilities and cache cleanup |
+| Android host R13 | Feature 7 backport, dynamic pool GPA/size, integrated APK candidate |
 | Android app | Graphics Center with local GPU/SoC/RAM/device-node detection, embedded verified R12 installer disk and export to storage |
 | Build and distribution | Pinned source, checksums, reproducible CI and documentation |
 
-The original native host runtime remains in the APK; earlier experimental R5 Android libraries are not automatically included. Automatic Windows driver installation, device-specific GPU profiles and production signing are future work.
+The v0.1 APK retains the original native host. The v0.2 candidate bundles the R13 CrosVM, R3 gfxstream/vnc libraries and R5 renderer through normal app setup. Automatic Windows driver installation, device-specific GPU profiles and production signing are future work.
 
 ## 7. Source code, credits and license
 
@@ -98,7 +105,7 @@ The original licenses and copyright notices are preserved. See [LICENSE.txt](htt
 
 For a source build, follow the toolchain instructions in the [installation guide](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md), clone the `universal` branch recursively, run `bash scripts/universal/prepare-r12.sh`, then `./gradlew :app:assembleDebug`.
 
-For fork-specific problems use [our issue tracker](https://github.com/K9T7/DroidVM/issues) (owner must enable Issues; templates are ready), including device/GPU, Android/kernel, VM settings, build commit, DxDiag and diagnostic logs. For defects reproduced on original DroidVM, use [upstream issues](https://github.com/Droid-VM/DroidVM/issues). Do not include private data.
+For fork-specific problems use [our issue tracker](https://github.com/K9T7/DroidVM/issues) (templates available), including device/GPU, Android/kernel, VM settings, build commit, DxDiag and diagnostic logs. For defects reproduced on original DroidVM, use [upstream issues](https://github.com/Droid-VM/DroidVM/issues). Do not include private data.
 
 ---
 [Repository layout](https://github.com/K9T7/DroidVM/blob/universal/docs/BRANCHES.md) · [Permanent signing](https://github.com/K9T7/DroidVM/blob/universal/docs/SIGNING.md) · [Security](https://github.com/K9T7/DroidVM/blob/universal/SECURITY.md)
