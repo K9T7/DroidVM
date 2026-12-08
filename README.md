@@ -1,84 +1,93 @@
-> **Unofficial downstream fork / Fork não oficial:** This repository preserves the original DroidVM project by [BigfootACA](https://github.com/BigfootACA), [Droid-VM](https://github.com/Droid-VM) and its contributors. We do not claim authorship of DroidVM. The experimental Universal integration is developed on the [universal branch](https://github.com/K9T7/DroidVM/tree/universal). See [English installation guide](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md), [guia em português](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.pt-BR.md), [credits](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md), and [official upstream project](https://github.com/Droid-VM/DroidVM). The decisive R12 UI fixes are credited to [KhanhNguyen9872](https://github.com/KhanhNguyen9872).
+# DroidVM Universal
 
-# DroidVM
+**Windows 11 ARM64 on Android with improved hardware graphics acceleration (R12).**
 
-![DroidVM Logo](app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp)
+[Português (Brasil)](https://github.com/K9T7/DroidVM/blob/universal/README.pt-BR.md) | [Installation guide](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md) | [Credits](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md) | [Technical details](https://github.com/K9T7/DroidVM/blob/universal/docs/UNIVERSAL.md)
 
-[简体中文](README.zh.md) | [English](README.md)
+> **Unofficial fork of [DroidVM](https://github.com/Droid-VM/DroidVM), originally created by [BigfootACA](https://github.com/BigfootACA) and developed by the Droid-VM community.** This project integrates and packages existing work; it is not a new virtualization engine or an official release.
 
-An Android virtual machine manager with support for multiple hypervisors, including Qualcomm Gunyah, MediaTek GenieZone, and Linux KVM.
+## 1. What this fork solves
 
-Supported hypervisors:
+Windows graphics acceleration was already developed by the original DroidVM project. On our REDMAGIC 10S Pro (Adreno 830), earlier driver builds could render basic Direct3D 11 scenes but showed corrupted Windows UI elements. R12 integrates shader and capability fixes to address those artifacts.
 
-- Qualcomm Gunyah (`/dev/gunyah`)
-- MediaTek GenieZone (`/dev/gzvm`)
-- Linux KVM (`/dev/kvm`)
+**Result on the reference device:** Direct3D hardware acceleration is enabled, and after R12 the owner reported that the visible desktop/UI corruption appeared resolved. DxDiag on December 8, 2026 reported a loaded hardware GPU adapter (VirtIO PCI 1AF4:1050), driver 20.15.1.9, WDDM 2.0 and enabled Direct3D, DirectDraw and AGP.
 
-Create and manage lightweight VMs directly on your device with near-native performance.
+This is the main achievement of R12. The full post-R12 rendering test, physical GPU counters, D3D12 and video decode are not yet independently verified. The modified Android APK is a separate development build that still requires device testing. Universal GPU compatibility is a goal, not an existing guarantee.
 
-## Resources
+## 2. Download — choose one option
 
-- [Repository](https://github.com/Droid-VM/DroidVM)
-- [Wiki](https://github.com/Droid-VM/DroidVM/wiki)
-- [Releases](https://github.com/Droid-VM/DroidVM/releases)
+| Option | File | Download |
+|---|---|---|
+| A — Modified Android app with R12 bundled | DroidVM-Universal-v0.1.apk | [APK build](https://github.com/K9T7/DroidVM/actions/runs/48076157750) |
+| B — Keep your current DroidVM | DroidVM-GPU-Setup.exe | [R12 driver release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
+| C — Manual Windows driver installation | DroidVM-GPU-driver.zip | [R12 driver release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
 
-## Features
+**You do not need our modified APK to use R12.** The Windows driver is separate from the Android app.
 
-- **Multiple VM backend support**: [crosvm](https://crosvm.dev/) and [QEMU](https://www.qemu.org/)
-- **UEFI boot** for Linux or Windows
-- **GPU acceleration**: VirGL, GfxStream, and 2D software rendering
-- Built-in **VNC client** for graphical display access
-- **External display casting**: cast VM display to an external screen (USB Type-C, Miracast, etc.) via Android Presentation API, with the phone acting as a touchpad controller
-- **Terminal console** with full ANSI/xterm emulation (via [Termux terminal libraries](https://github.com/termux/termux-app))
-- Create and edit disk images in multiple formats: **raw**, **qcow2**, and more
-- Disk operations: **resize**, **convert**, **clone**, **optimize**, and **delete**
-- **Disk/CD-ROM download** and **LXC image import** support
-- **Virtual bridge networks** with NAT, DHCP, STP, and IPv4/IPv6 support
-- **Shared directories** between host and guest via VirtFS (9p)
-- **Windows support** with modified VirtIO drivers
-- **Linux agent operations**: change password, etc.
+For option A, open the build link and download the artifact named `DroidVM-Universal-v0.1` once available. The ZIP includes the APK and SHA256SUMS.txt. Check the build and test status before installing. GitHub Actions artifacts may require login and have an expiration date. The APK is debug-signed; this is not a production release. For option B or C, use the exact R12 release above, not an arbitrary older build. Check its SHA256SUMS.txt. The standalone QCOW2 is exported from inside the modified app; it is not yet a separate release asset.
 
-## Requirements
+## 3. Requirements and compatibility
 
-- **Android 13** (API 33) or newer
-- **Root access** (Magisk, KernelSU, APatch, or similar)
-- A supported ARM64 device with hardware virtualization enabled by firmware and kernel:
-  - Qualcomm: **Snapdragon 8 Gen 3** (SM8650) or newer SoC, **Snapdragon 8 Elite** (SM8750) recommended, with Gunyah enabled
-  - MediaTek: **Dimensity 9000** or newer SoC with GenieZone enabled
-  - Other ARM64 devices: booted with EL2 and Linux KVM enabled
-- An available virtualization device node: `/dev/gunyah`, `/dev/gzvm`, or `/dev/kvm`
+| Requirement | Details |
+|---|---|
+| Android | 13 or newer, ARM64, root access |
+| Virtualization | Firmware/kernel with usable Gunyah, GenieZone or KVM; GPU path requires compatible native context |
+| Windows | Bootable Windows 11 ARM64 guest; Windows is not included |
+| Graphics for R12 | Qualcomm Adreno, working Native Context DRM to KGSL |
+| Storage and RAM | Enough for Android, guest and a full offline VM backup |
 
-## Building
+| GPU | R12 status |
+|---|---|
+| Adreno 830 (REDMAGIC 10S Pro) | Reference device: acceleration enabled, apparent UI fix reported |
+| Other Adreno 7xx / 8xx | Experimental, not validated with this package |
+| Mali / Xclipse / other GPU families | Not supported by R12 |
 
-### Prerequisites
+A device node or GPU name alone does not prove a functioning hypervisor or native graphics backend.
 
-- [Android Studio](https://developer.android.com/studio), or the Android SDK command-line tools, with:
-  - SDK Platform 37
-  - SDK Build-Tools 34.0.0: its `aidl` generates droidvmd's Binder and audio services, and no other version can stand in. The Android Gradle Plugin installs only its own default Build-Tools, so install this one with the SDK Manager (`sdkmanager "build-tools;34.0.0"`).
-  - NDK and CMake 3.22.1 (the Android Gradle Plugin can install both on demand)
-- JDK 17 or newer (CI uses JDK 21)
-- [Node.js](https://nodejs.org/) 24 with npm 10 or newer, to build the WebUI that the APK embeds. The build runs `npm ci --engine-strict`, which rejects every other Node major version; `webui/.node-version` names the expected one.
-- Python 3.9 or newer, to download and verify the pinned libwebsockets source
+## 4. Install R12 safely
 
-Gradle runs `node`, `npm` and `python3` (`npm.cmd` and `python` on Windows) from `PATH`. To use others, set the Gradle properties `webuiNode`, `webuiNpm` and `webuiPython`, for example `-PwebuiNode=/opt/node-24/bin/node`. The first build needs network access for the npm packages and the libwebsockets source.
+1. **Power off the VM and back up its Windows disk, UEFI files and configuration.** Do not overwrite the boot disk.
+2. **Option A:** stop the original DroidVM daemon, install the modified APK, finish its setup and open Settings > Graphics Center. Export a new `Windows-GPU-R12.qcow2`. **Option B:** transfer the standalone installer to Windows using a supported auxiliary disk or file transfer.
+3. Attach the auxiliary disk to the existing Windows VM. Keep SimpleFB enabled and temporarily disable VirtIO GPU.
+4. Boot Windows and run `DroidVM-GPU-Setup.exe` as administrator. The installer uses a test certificate and enables TESTSIGNING if required. It is not WHQL-certified.
+5. Shut down Windows fully. Re-enable VirtIO GPU and the compatible Native Context DRM-to-KGSL backend, then boot again.
+6. Verify hardware rendering. If the screen becomes unusable, stop the VM, disable VirtIO GPU, boot SimpleFB and restore the previous driver or backup.
 
-The JVM unit tests need none of the native or WebUI tools:
+**Full instructions, including preparing an auxiliary disk, exact reference settings, integrity checks and rollback: [English](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md) | [Português](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.pt-BR.md).**
 
-```bash
-./gradlew :app:testDebugUnitTest
-```
+Do not run the original and modified root daemons simultaneously. No unfamiliar kernel module or custom host library is installed automatically by the new APK.
 
-### Steps
+## 5. How to check acceleration
 
-```bash
-git clone https://github.com/Droid-VM/DroidVM.git
-cd DroidVM
-git submodule update --init --recursive
-./gradlew assembleRelease
-```
+- Run `dxdiag`: confirm hardware GPU attributes and Direct3D enabled.
+- Open `edge://gpu`: check hardware compositing and WebGL rather than a software renderer.
+- Run the [ARM64 pixel diagnostic](https://github.com/K9T7/droidvm-gpu-build/actions/runs/47952464366): HARDWARE tests CLEAR, D3D11_DRAW, D2D_BLEND and shared-texture tests should pass. A WARP-only pass is not success.
 
-The built APK will be located at `app/build/outputs/apk/release/`.
+A GPU label and enabled flags are evidence of driver setup, not proof that all GPU features work. R12 deliberately restricts unsupported D3D11 capabilities to avoid incorrect rendering.
 
-## License
+## 6. What we changed
 
-This project is licensed under the **GNU General Public License v3.0**. See [LICENSE.txt](LICENSE.txt) for details.
+| Component | Downstream changes |
+|---|---|
+| Windows driver R12 | Adreno 830 adaptations, backported Direct2D/WinUI/DWM shader fixes, integer vertex signature handling, min10float normalization, conservative capabilities and cache cleanup |
+| Android app | Graphics Center with local GPU/SoC/RAM/device-node detection, embedded verified R12 installer disk and export to storage |
+| Build and distribution | Pinned source, checksums, reproducible CI and documentation |
+
+The original native host runtime remains in the APK; earlier experimental R5 Android libraries are not automatically included. Automatic Windows driver installation, device-specific GPU profiles and production signing are future work.
+
+## 7. Source code, credits and license
+
+- [Original DroidVM](https://github.com/Droid-VM/DroidVM) — BigfootACA and upstream contributors.
+- [Original Windows GPU stack](https://github.com/Droid-VM/virtio-d3d11) — Droid-VM team, anonymix007 (credited in inherited packaging) and contributors.
+- [KhanhNguyen9872](https://github.com/KhanhNguyen9872) — decisive R12 UI fixes: [Triton PR #1](https://github.com/Droid-VM/virtio-d3d11/pull/1), [DXBC-SPIRV PR #109](https://github.com/doitsujin/dxbc-spirv/pull/109) and [guest-driver PR #1](https://github.com/Gl1ch5/droidvm-win11-gpu-driver/pull/1).
+- [K9T7](https://github.com/K9T7) — downstream integration, tests, packaging and documentation only.
+
+[Full credits](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md) | [Original README](https://github.com/K9T7/DroidVM/blob/universal/docs/UPSTREAM-README.md) | [APK source](https://github.com/K9T7/DroidVM/tree/universal) | [R12 source](https://github.com/K9T7/droidvm-gpu-build/tree/63df36a26dd114ee37f5b210edb3edc2a3e2cd5f)
+
+The original licenses and copyright notices are preserved. See [LICENSE.txt](https://github.com/K9T7/DroidVM/blob/universal/LICENSE.txt), [LICENSING.md](https://github.com/K9T7/DroidVM/blob/universal/LICENSING.md) and the licenses of dependencies. No ownership of upstream work is claimed. Windows is proprietary and not distributed here.
+
+## 8. Build or report a problem
+
+For a source build, follow the toolchain instructions in the [installation guide](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md), clone the `universal` branch recursively, run `bash scripts/universal/prepare-r12.sh`, then `./gradlew :app:assembleDebug`.
+
+For fork-specific problems use [our issues](https://github.com/K9T7/DroidVM/issues), including device/GPU, Android/kernel, VM settings, build commit, DxDiag and diagnostic logs. For defects reproduced on original DroidVM, use [upstream issues](https://github.com/Droid-VM/DroidVM/issues). Do not include private data.
