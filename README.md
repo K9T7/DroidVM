@@ -1,3 +1,5 @@
+> **Unofficial downstream fork / Fork não oficial:** This repository preserves the original DroidVM project by [BigfootACA](https://github.com/BigfootACA), [Droid-VM](https://github.com/Droid-VM) and its contributors. We do not claim authorship of DroidVM. The experimental Universal integration is developed on the [universal branch](https://github.com/K9T7/DroidVM/tree/universal). See [English installation guide](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md), [guia em português](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.pt-BR.md), [credits](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md), and [official upstream project](https://github.com/Droid-VM/DroidVM). The decisive R12 UI fixes are credited to [KhanhNguyen9872](https://github.com/KhanhNguyen9872).
+
 # DroidVM
 
 ![DroidVM Logo](app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp)
