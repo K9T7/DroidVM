@@ -1,8 +1,30 @@
-# DroidVM Universal (unofficial development fork)
+# DroidVM Universal — unofficial fork / fork não oficial
 
-[Project guide, compatibility and roadmap](docs/UNIVERSAL.md) | [Builds](https://github.com/K9T7/DroidVM/actions)
+[English installation guide](docs/INSTALLATION.md) · [Guia de instalação em português](docs/INSTALLATION.pt-BR.md) · [Credits / Créditos](docs/CREDITS.md) · [Technical overview](docs/UNIVERSAL.md) · [APK builds](https://github.com/K9T7/DroidVM/actions?query=branch%3Auniversal)
 
-The universal branch integrates the R12 Windows guest installer and a native Graphics Center. It is a development preview, not a validated replacement for upstream DroidVM.
+**All credit for the original DroidVM belongs to [BigfootACA](https://github.com/BigfootACA), [Droid-VM](https://github.com/Droid-VM) and its contributors.** This is a downstream fork, not an official release or a new virtualization engine. The R12 UI fixes build on the work of [KhanhNguyen9872](https://github.com/KhanhNguyen9872), especially [Triton PR #1](https://github.com/Droid-VM/virtio-d3d11/pull/1) and [dxbc-spirv PR #109](https://github.com/doitsujin/dxbc-spirv/pull/109).
+
+**O mérito pela criação do DroidVM é de BigfootACA e dos colaboradores originais.** Nosso trabalho se limita à integração, adaptação, diagnóstico, empacotamento e documentação.
+
+## What this fork adds
+
+- Graphics Center: local host detection and compatibility report.
+- Verified R12 Windows ARM64 installer disk, exportable from the app.
+- Separate APK identity, source-pinned builds and documentation.
+
+## Quick start
+
+1. Check Android/root/virtualization and GPU requirements; back up the Windows disk and VM configuration.
+2. Download a successful Universal preview build. Stop the original app's VMs and daemon before using the fork.
+3. Open Settings > Graphics Center and export a **new** auxiliary QCOW2.
+4. Attach the auxiliary disk, temporarily disable VirtIO GPU, install R12 in Windows using SimpleFB, shut down and re-enable GPU.
+5. Verify actual hardware rendering using the installation guide. Restore the backup if necessary.
+
+**Preview status:** A830 R12 UI improvement was reported on one device; the modified APK and other GPUs are not yet validated. This APK does not automate guest installation or modify the Android kernel. Windows is not included. Non-Adreno GPUs are not supported by the R12 package.
+
+Original project: [source](https://github.com/Droid-VM/DroidVM) · [official documentation](https://droid-vm.github.io/en/) · [official releases](https://github.com/Droid-VM/DroidVM/releases).
+
+## Original DroidVM README (retained below for attribution)
 
 ---
 

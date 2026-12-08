@@ -3,6 +3,8 @@
 Unofficial fork of [Droid-VM/DroidVM](https://github.com/Droid-VM/DroidVM), based on 5412389651e3077bbac2614c1f8ab269d2d97c4a.
 The goal is portable Windows ARM64 graphics acceleration, not a claim of support for every device.
 
+**This is solely an unofficial downstream fork.** See [full credits](CREDITS.md), [English installation and verification](INSTALLATION.md), and [Portuguese installation and verification](INSTALLATION.pt-BR.md). Original authorship belongs to BigfootACA, Droid-VM and its contributors; the decisive UI fixes were submitted by KhanhNguyen9872.
+
 ## Active repositories
 - [Application: universal](https://github.com/K9T7/DroidVM/tree/universal): Android UI, versioned driver packaging and CI.
 - [Guest driver: stable/r12](https://github.com/K9T7/droidvm-gpu-build/tree/stable/r12): exact R12 code, source commit 63df36a26dd114ee37f5b210edb3edc2a3e2cd5f.
