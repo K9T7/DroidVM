@@ -2,7 +2,7 @@ name: Checks
 
 on:
   push:
-    branches: [ "**" ]
+    branches-ignore: [universal]
   pull_request:
     branches: [ "**" ]
   workflow_dispatch:

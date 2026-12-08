@@ -32,3 +32,6 @@ local.properties
 # Python bytecode from the scripts/ci checks.
 __pycache__/
 *.pyc
+
+# Generated verified R12 installer disk (CI)
+/app/src/main/assets/universal/

@@ -1,3 +1,11 @@
+# DroidVM Universal (unofficial development fork)
+
+[Project guide, compatibility and roadmap](docs/UNIVERSAL.md) | [Builds](https://github.com/K9T7/DroidVM/actions)
+
+The universal branch integrates the R12 Windows guest installer and a native Graphics Center. It is a development preview, not a validated replacement for upstream DroidVM.
+
+---
+
 # DroidVM
 
 ![DroidVM Logo](app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp)

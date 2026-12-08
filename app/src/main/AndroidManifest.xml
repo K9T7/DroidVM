@@ -63,6 +63,9 @@
         android:theme="@style/Theme.DroidVM"
         android:usesCleartextTraffic="true">
 
+        <activity android:name=".ui.universal.GraphicsCenterActivity"
+            android:exported="false" android:theme="@style/Theme.DroidVM.NoActionBar" />
+
         <activity android:name=".ui.webui.WebUiActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"
             android:exported="false" android:theme="@style/Theme.DroidVM.NoActionBar"
