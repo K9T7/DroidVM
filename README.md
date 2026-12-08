@@ -1,10 +1,22 @@
 # DroidVM Universal
 
+![DroidVM Universal — unofficial fork](docs/media/banner.svg)
+
 **Windows 11 ARM64 on Android with improved hardware graphics acceleration (R12).**
 
 [Português (Brasil)](https://github.com/K9T7/DroidVM/blob/universal/README.pt-BR.md) | [Installation guide](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md) | [Credits](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md) | [Technical details](https://github.com/K9T7/DroidVM/blob/universal/docs/UNIVERSAL.md)
 
 > **Unofficial fork of [DroidVM](https://github.com/Droid-VM/DroidVM), originally created by [BigfootACA](https://github.com/BigfootACA) and developed by the Droid-VM community.** This project integrates and packages existing work; it is not a new virtualization engine or an official release.
+
+## Download v0.1
+
+[**Download APK — Android (149.2 MB)**](https://github.com/K9T7/DroidVM/releases/download/v0.1/DroidVM-Universal-v0.1.apk)
+
+[**Download R12 auxiliary disk — QCOW2 (7.6 MB)**](https://github.com/K9T7/DroidVM/releases/download/v0.1/Windows-GPU-R12.qcow2) · [R12 installer (.exe)](https://github.com/K9T7/DroidVM/releases/download/v0.1/DroidVM-GPU-Setup.exe)
+
+[All release files](https://github.com/K9T7/DroidVM/releases/tag/v0.1) · [Manual driver ZIP](https://github.com/K9T7/DroidVM/releases/download/v0.1/DroidVM-GPU-driver.zip) · [Uninstaller](https://github.com/K9T7/DroidVM/releases/download/v0.1/DroidVM-GPU-Uninstall.exe) · [SHA-256 checksums](https://github.com/K9T7/DroidVM/releases/download/v0.1/SHA256SUMS.txt)
+
+**Already using DroidVM?** Download the QCOW2 or EXE only. The modified APK is optional. The v0.1 APK has passed CI; device validation is pending. Windows is not included. Read the installation and backup instructions before use.
 
 ## 1. What this fork solves
 
@@ -14,17 +26,13 @@ Windows graphics acceleration was already developed by the original DroidVM proj
 
 This is the main achievement of R12. The full post-R12 rendering test, physical GPU counters, D3D12 and video decode are not yet independently verified. The modified Android APK is a separate development build that still requires device testing. Universal GPU compatibility is a goal, not an existing guarantee.
 
-## 2. Download — choose one option
+[Validation and real evidence](https://github.com/K9T7/DroidVM/blob/universal/docs/VALIDATION.md) · [Changelog](https://github.com/K9T7/DroidVM/blob/universal/CHANGELOG.md)
 
-| Option | File | Download |
-|---|---|---|
-| A — Modified Android app with R12 bundled | DroidVM-Universal-v0.1.apk | [Releases — APK](https://github.com/K9T7/DroidVM/releases) |
-| B — Keep your current DroidVM | DroidVM-GPU-Setup.exe | [R12 driver release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
-| C — Manual Windows driver installation | DroidVM-GPU-driver.zip | [R12 driver release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
+## 2. Which file should I choose?
 
-**You do not need our modified APK to use R12.** The Windows driver is separate from the Android app.
-
-For option A, use the [Releases page](https://github.com/K9T7/DroidVM/releases) and look for v0.1 and its APK asset. If the release has not appeared yet, use the [verified build artifact](https://github.com/K9T7/DroidVM/actions/runs/48076157750/artifacts/16175411045) (ZIP, login may be required). The release publication workflow also packages the standalone R12 installer and auxiliary QCOW2. Check SHA256SUMS.txt before installation. The APK is debug-signed, not production-signed. The driver also remains available in the [original R12 release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197).
+- **APK:** modified Android app with exportable R12 disk bundled.
+- **QCOW2:** ready-to-attach auxiliary disk for an existing Windows VM; not a boot disk.
+- **EXE / ZIP:** standalone or manual Windows driver installation.
 
 ## 3. Requirements and compatibility
 
@@ -47,7 +55,7 @@ A device node or GPU name alone does not prove a functioning hypervisor or nativ
 ## 4. Install R12 safely
 
 1. **Power off the VM and back up its Windows disk, UEFI files and configuration.** Do not overwrite the boot disk.
-2. **Option A:** stop the original DroidVM daemon, install the modified APK, finish its setup and open Settings > Graphics Center. Export a new `Windows-GPU-R12.qcow2`. **Option B:** transfer the standalone installer to Windows using a supported auxiliary disk or file transfer.
+2. **Option A:** stop the original DroidVM daemon, install the modified APK, finish its setup and open Settings > Graphics Center. Export a new `Windows-GPU-R12.qcow2`. **Option B:** download the published QCOW2 above, or transfer the standalone installer via a supported disk or file transfer.
 3. Attach the auxiliary disk to the existing Windows VM. Keep SimpleFB enabled and temporarily disable VirtIO GPU.
 4. Boot Windows and run `DroidVM-GPU-Setup.exe` as administrator. The installer uses a test certificate and enables TESTSIGNING if required. It is not WHQL-certified.
 5. Shut down Windows fully. Re-enable VirtIO GPU and the compatible Native Context DRM-to-KGSL backend, then boot again.
@@ -90,4 +98,7 @@ The original licenses and copyright notices are preserved. See [LICENSE.txt](htt
 
 For a source build, follow the toolchain instructions in the [installation guide](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md), clone the `universal` branch recursively, run `bash scripts/universal/prepare-r12.sh`, then `./gradlew :app:assembleDebug`.
 
-For fork-specific problems use [our issues](https://github.com/K9T7/DroidVM/issues), including device/GPU, Android/kernel, VM settings, build commit, DxDiag and diagnostic logs. For defects reproduced on original DroidVM, use [upstream issues](https://github.com/Droid-VM/DroidVM/issues). Do not include private data.
+For fork-specific problems use [our issue tracker](https://github.com/K9T7/DroidVM/issues) (owner must enable Issues; templates are ready), including device/GPU, Android/kernel, VM settings, build commit, DxDiag and diagnostic logs. For defects reproduced on original DroidVM, use [upstream issues](https://github.com/Droid-VM/DroidVM/issues). Do not include private data.
+
+---
+[Repository layout](https://github.com/K9T7/DroidVM/blob/universal/docs/BRANCHES.md) · [Permanent signing](https://github.com/K9T7/DroidVM/blob/universal/docs/SIGNING.md) · [Security](https://github.com/K9T7/DroidVM/blob/universal/SECURITY.md)
