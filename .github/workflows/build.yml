@@ -1,4 +1,4 @@
-name: Universal APK v0.2 (R13)
+name: Universal APK v0.2.1 (R13 input compatibility)
 on:
   push:
     branches: [universal]
@@ -50,6 +50,8 @@ jobs:
           set -euo pipefail
           curl -fL --retry 4 'https://github.com/K9T7/droidvm-meta-repo/releases/download/r13-apk-host/R13-APK-host-arm64.tar.gz' -o /tmp/r13-host.tar.gz
           python3 scripts/universal/prepare-r13-host.py prepare /tmp/r13-host.tar.gz
+      - name: Apply R13 legacy input compatibility
+        run: python3 scripts/universal/patch-r13-input.py
       - name: Build installable development APK
         run: |
           chmod +x gradlew
@@ -73,11 +75,11 @@ jobs:
           PY
           python3 scripts/universal/prepare-r13-host.py verify-apk "$APK"
           mkdir -p dist
-          cp "$APK" dist/DroidVM-Universal-v0.2.apk
-          (cd dist && sha256sum DroidVM-Universal-v0.2.apk > SHA256SUMS.txt)
+          cp "$APK" dist/DroidVM-Universal-v0.2.1.apk
+          (cd dist && sha256sum DroidVM-Universal-v0.2.1.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: DroidVM-Universal-v0.2
+          name: DroidVM-Universal-v0.2.1
           path: dist/
           if-no-files-found: error
       - name: Run upstream JVM unit tests
