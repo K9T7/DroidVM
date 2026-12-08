@@ -2,6 +2,12 @@
 
 All dates refer to publication or recorded validation, not claims of universal hardware support.
 
+## v0.2 — R13 (2026-12-08)
+
+- Feature 7 backport: actual DRM2KGSL pool GPA and size, no fixed RAM address on supported hosts.
+- Exact R13 build succeeded; the reference owner reported an 8 GiB boot after daemon restart. Full negotiation and pixel tests pending.
+- Standalone guarded runtime ZIP and APK candidate bundling R13, R3 gfxstream/vnc, R5 renderer and R12 disk. New APK device validation pending. [Quick start](docs/R13.md).
+
 ## v0.1 — 2026-12-08
 
 First public experimental Android fork release, with R12 Windows guest driver.
