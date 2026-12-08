@@ -35,3 +35,9 @@ __pycache__/
 
 # Generated verified R12 installer disk (CI)
 /app/src/main/assets/universal/
+
+# Private signing material
+*.jks
+*.keystore
+*.p12
+*.pfx

@@ -1,0 +1,77 @@
+name: Universal signed build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/universal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: build-tools;36.0.0 build-tools;34.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: webui/.node-version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Prepare R12 and build unsigned release
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y qemu-utils dosfstools mtools
+          bash scripts/universal/prepare-r12.sh
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease :app:testDebugUnitTest
+      - name: Sign candidate and verify expected signer
+        env:
+          KEY_B64: ${{ secrets.DROIDVM_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.DROIDVM_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.DROIDVM_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.DROIDVM_KEY_PASSWORD }}
+          EXPECTED_CERT: ${{ secrets.DROIDVM_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "$KEY_B64" "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" "$EXPECTED_CERT"
+          test -n "$KEY_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+          [[ "$EXPECTED_CERT" =~ ^[0-9a-f]{64}$ ]]
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          printf '%s' "$KEY_B64" | base64 -d > "$tmp/key.jks"
+          bt="$ANDROID_HOME/build-tools/36.0.0"
+          src=app/build/outputs/apk/release/app-release-unsigned.apk
+          test -s "$src"
+          "$bt/zipalign" -P 16 -f 4 "$src" "$tmp/aligned.apk"
+          mkdir -p dist
+          apk=dist/DroidVM-Universal-signed-candidate.apk
+          "$bt/apksigner" sign --ks "$tmp/key.jks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$apk" "$tmp/aligned.apk"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" > "$tmp/cert.txt"
+          actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$tmp/cert.txt")
+          test "$actual" = "$EXPECTED_CERT"
+          "$bt/aapt" dump badging "$apk" | grep -F "package: name='cn.classfun.droidvu'"
+          python3 - "$apk" <<'PY'
+          import sys, zipfile, hashlib
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              root="assets/universal/"
+              assert hashlib.sha256(z.read(root+"Windows-GPU-R12.qcow2")).hexdigest()==z.read(root+"Windows-GPU-R12.sha256").decode().strip()
+          PY
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          printf '%s\n' "$GITHUB_SHA" > dist/SOURCE-REVISION.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DroidVM-Universal-signed-candidate
+          path: dist/
+          if-no-files-found: error
