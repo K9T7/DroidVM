@@ -2,6 +2,12 @@
 
 > **Fork não oficial e experimental.** Leia os [créditos](CREDITS.md) e as [limitações técnicas](UNIVERSAL.md). Não substitua uma VM funcional só para experimentar esta versão.
 
+## Aceleração gráfica no Windows — avanço da R12
+
+**Direct3D com aceleração de hardware está habilitado no ambiente de referência do DroidVM, com Windows 11 ARM64 no REDMAGIC 10S Pro / Adreno 830.** Após a instalação da R12, houve relato de desaparecimento aparente dos artefatos da interface do Windows. Esse é o principal avanço do fork: tornar mais utilizável a aceleração gráfica já desenvolvida pelo projeto original.
+
+O DxDiag de 8 de dezembro de 2026 registrou o adaptador VirtIO como GPU de hardware (PCI 1AF4:1050), driver 20.15.1.9, WDDM 2.0 e DirectDraw, Direct3D e AGP habilitados. Antes da R12, o diagnóstico por pixels já havia aprovado a renderização básica Direct3D 11 na GPU selecionada, mas falhava em Direct2D. A R12 integra as correções de shaders e capacidades propostas por terceiros. Ainda falta repetir o teste completo por pixels após a R12 e verificar os contadores da GPU física. O DxDiag sozinho não comprova execução real de todos os recursos, Direct3D 12 ou decodificação de vídeo. O novo APK e outros modelos de GPU ainda precisam de testes.
+
 ## 1. Requisitos
 
 - Android 13 ou superior, aparelho ARM64, acesso root e firmware/kernel com virtualização disponível. O DroidVM original suporta Gunyah, GenieZone e KVM. A presença de um dispositivo em /dev não garante acesso nem funcionamento. Consulte o [guia oficial](https://droid-vm.github.io/en/guide/installation).

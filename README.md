@@ -6,6 +6,18 @@
 
 **O mérito pela criação do DroidVM é de BigfootACA e dos colaboradores originais.** Nosso trabalho se limita à integração, adaptação, diagnóstico, empacotamento e documentação.
 
+## Windows hardware graphics acceleration — R12 milestone
+
+**Hardware-accelerated Direct3D is enabled in the reference DroidVM Windows 11 ARM64 environment on REDMAGIC 10S Pro / Adreno 830.** After installing R12, the device owner reported that the previous Windows desktop/UI corruption appeared resolved. This is the main reason for this fork: make the existing upstream GPU acceleration path more usable, rather than simply enable a GPU label.
+
+The December 8, 2026 DxDiag report recorded the loaded VirtIO hardware GPU (PCI 1AF4:1050), driver 20.15.1.9, WDDM 2.0 and enabled DirectDraw/Direct3D/AGP. The earlier hardware pixel diagnostic had already passed basic D3D11 drawing, but failed Direct2D blending before R12. R12 integrates the upstream-proposed shader and capability fixes that target those failures. The full post-R12 pixel test and physical GPU counters are still pending; DxDiag alone does not prove actual rendering, Direct3D 12 feature completeness or video decode acceleration. The modified APK and other GPU models still need device testing.
+
+## Aceleração gráfica no Windows — avanço da R12
+
+**Direct3D com aceleração de hardware está habilitado no ambiente de referência do DroidVM, com Windows 11 ARM64 no REDMAGIC 10S Pro / Adreno 830.** Após a instalação da R12, houve relato de desaparecimento aparente dos artefatos da interface do Windows. Esse é o principal avanço do fork: tornar mais utilizável a aceleração gráfica já desenvolvida pelo projeto original.
+
+O DxDiag de 8 de dezembro de 2026 registrou o adaptador VirtIO como GPU de hardware (PCI 1AF4:1050), driver 20.15.1.9, WDDM 2.0 e DirectDraw, Direct3D e AGP habilitados. Antes da R12, o diagnóstico por pixels já havia aprovado a renderização básica Direct3D 11 na GPU selecionada, mas falhava em Direct2D. A R12 integra as correções de shaders e capacidades propostas por terceiros. Ainda falta repetir o teste completo por pixels após a R12 e verificar os contadores da GPU física. O DxDiag sozinho não comprova execução real de todos os recursos, Direct3D 12 ou decodificação de vídeo. O novo APK e outros modelos de GPU ainda precisam de testes.
+
 ## What this fork adds
 
 - Graphics Center: local host detection and compatibility report.
