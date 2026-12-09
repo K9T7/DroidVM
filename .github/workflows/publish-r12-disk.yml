@@ -1,0 +1,77 @@
+name: Publish verified R12 auxiliary disk
+on:
+  push:
+    branches: [universal]
+    paths: ['.github/workflows/publish-r12-disk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-r566-reference
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: r566-reference-runtime
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract the exact bundled disk from the published APK
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = K9T7/DroidVM
+          mkdir -p /tmp/r12-input dist /tmp/r12-verified
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p DroidVM-R566-R13-reference.apk -p SHA256SUMS.txt -D /tmp/r12-input
+          echo '62666974f5eb94cf0b2ff23d4bc140bc2e174f2c3b61e0fba700986bcb89cceb  /tmp/r12-input/DroidVM-R566-R13-reference.apk' | sha256sum -c -
+          (cd /tmp/r12-input && sha256sum -c SHA256SUMS.txt)
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, shutil, zipfile
+          with zipfile.ZipFile('/tmp/r12-input/DroidVM-R566-R13-reference.apk') as z:
+              root = 'assets/universal/'
+              expected = z.read(root+'Windows-GPU-R12.sha256').decode().strip()
+              source = z.read(root+'Windows-GPU-R12.source.txt').decode()
+              assert '63df36a26dd114ee37f5b210edb3edc2a3e2cd5f' in source
+              assert 'wingpu-a830-48029114197' in source
+              p = Path('dist/Windows-GPU-R12.qcow2')
+              with z.open(root+p.name) as src, p.open('wb') as dst:
+                  shutil.copyfileobj(src,dst)
+              assert hashlib.sha256(p.read_bytes()).hexdigest() == expected
+              Path('dist/Windows-GPU-R12.sha256').write_text(expected+'  '+p.name+'\n')
+          PY
+          (cd dist && sha256sum -c Windows-GPU-R12.sha256)
+      - name: Check QCOW2 and installer integrity
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y qemu-utils mtools
+          qemu-img check -f qcow2 dist/Windows-GPU-R12.qcow2
+          qemu-img convert -f qcow2 -O raw dist/Windows-GPU-R12.qcow2 /tmp/r12-disk.raw
+          mdir -i /tmp/r12-disk.raw@@1048576 ::/
+          mcopy -i /tmp/r12-disk.raw@@1048576 ::/DroidVM-GPU-Setup.exe /tmp/r12-verified/
+          gh release download wingpu-a830-48029114197 -R K9T7/droidvm-gpu-build -p SHA256SUMS.txt -D /tmp/r12-verified
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, hashlib
+          p = Path('/tmp/r12-verified')
+          expected = re.findall(r'^([a-fA-F0-9]{64})\s+\*?DroidVM-GPU-Setup\.exe\s*$',(p/'SHA256SUMS.txt').read_text(encoding='utf-8-sig'),re.M)
+          assert len(expected)==1
+          exe=(p/'DroidVM-GPU-Setup.exe').read_bytes()
+          assert exe[:2]==b'MZ' and hashlib.sha256(exe).hexdigest()==expected[0].lower()
+          PY
+      - name: Publish and verify downloaded release assets
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/r12-published
+          for name in Windows-GPU-R12.qcow2 Windows-GPU-R12.sha256; do
+            if ! gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[].name' | grep -Fxq "$name"; then
+              gh release upload "$TAG" "dist/$name" -R "$GITHUB_REPOSITORY"
+            fi
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$name" -D /tmp/r12-published
+            cmp "dist/$name" "/tmp/r12-published/$name"
+          done
+          (cd /tmp/r12-published && sha256sum -c Windows-GPU-R12.sha256)
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes-file docs/RELEASE-R566.md

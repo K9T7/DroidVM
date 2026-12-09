@@ -36,10 +36,10 @@ Se o driver R12 já está instalado, mantenha-o. Para uma nova instalação, fa�
 2. Baixe [DroidVM-GPU-Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/wingpu-a830-48029114197/DroidVM-GPU-Setup.exe) para Downloads. Consulte também os [hashes da release R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197).
 3. No Explorador de Arquivos, abra Downloads, clique com o botão direito no instalador e selecione Executar como administrador.
 
-### Método B — sem internet no Windows (disco auxiliar incluído no APK)
+### Método B — sem internet no Windows (QCOW2 pronto para download)
 
-1. No Android, com a VM desligada, abra **Settings > Graphics Center > Export Windows GPU R12 disk**.
-2. Salve `Windows-GPU-R12.qcow2` na pasta Download ou outra pasta acessível. O app verifica o disco antes de exportar. A imagem contém o instalador da release R12 indicada acima.
+1. Baixe [Windows-GPU-R12.qcow2](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.qcow2) no Android. Alternativamente, abra **Settings > Graphics Center > Export Windows GPU R12 disk** com a VM desligada para exportar a mesma imagem incluída no APK.
+2. Salve o arquivo na pasta Download ou outra pasta acessível. Confira o [SHA-256](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.sha256) se baixou a imagem. O disco contém apenas o instalador R12 e não é uma imagem de boot do Windows.
 3. Importe o arquivo no gerenciador **Disks**. Nas configurações de armazenamento da VM, adicione-o como disco secundário, mantendo o disco de boot do Windows intacto.
 4. Inicie o Windows. Abra o Explorador de Arquivos > Este Computador > **WINGPU_R12**. Clique com o botão direito em `DroidVM-GPU-Setup.exe` e escolha Executar como administrador.
 5. Alternativamente, abra PowerShell no Windows e execute:

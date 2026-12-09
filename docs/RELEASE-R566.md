@@ -4,6 +4,7 @@ Download **DroidVM-R566-R13-reference.apk** and verify it with **SHA256SUMS.txt*
 
 - Reference REDMAGIC 10S Pro: VM start and internet via gVisor confirmed by the owner.
 - GPU diagnostics on this APK remain pending.
+- **[Windows-GPU-R12.qcow2](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.qcow2)**: ready-to-attach offline auxiliary installer disk, extracted from the verified APK. [SHA-256](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.sha256). Attach as a secondary disk while the VM is off; in Windows open WINGPU_R12 and run DroidVM-GPU-Setup.exe as administrator. See the installation guide before enabling VirtIO GPU.
 - The runtime tar.gz is a build input and must be preserved. It is not an installer.
 - Stop the official daemon before starting the fork. No Windows image is included.
 - [Installation and network workaround](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md)

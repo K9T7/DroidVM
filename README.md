@@ -22,6 +22,7 @@ O artefato da build acima é o APK testado no REDMAGIC 10S Pro. Na release, use 
 
 | Downloads complementares | Link |
 |---|---|
+| **Disco auxiliar R12 (recomendado, offline)** | [Windows-GPU-R12.qcow2](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.qcow2) · [SHA-256](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.sha256) |
 | Instalador de GPU R12 mais recente | [DroidVM-GPU-Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/wingpu-a830-48029114197/DroidVM-GPU-Setup.exe) |
 | Driver R12: arquivos, desinstalador e hashes | [Release R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
 | Diagnóstico ARM64 | [A830-GPU-Test (ZIP)](https://github.com/K9T7/droidvm-gpu-build/actions/runs/47952464366/artifacts/16119358718) |
@@ -51,7 +52,7 @@ Requer Android ARM64 13+ com root, virtualização de hardware e kernel compatí
 
 O Setup.exe é um aplicativo Windows, não Android. Se a VM já tem internet, abra o navegador **dentro do Windows ARM64** e baixe o [instalador R12](https://github.com/K9T7/droidvm-gpu-build/releases/download/wingpu-a830-48029114197/DroidVM-GPU-Setup.exe) na pasta Downloads. Clique com o botão direito e escolha **Executar como administrador**.
 
-Sem internet, ou se o EXE foi baixado no Android: o APK R566 já inclui o mesmo instalador R12 em um disco auxiliar. No Android, abra **Settings > Graphics Center > Export Windows GPU R12 disk**, salve `Windows-GPU-R12.qcow2` e importe-o em **Disks**. Com a VM desligada, anexe-o como disco secundário (não substitua o disco Windows). Para uma nova instalação do driver, use temporariamente SimpleFB e desative VirtIO GPU. Inicie o Windows, abra Este Computador > WINGPU_R12 e execute o instalador como administrador. Depois desligue o Windows, reative VirtIO GPU e o backend compatível Native Context DRM/KGSL.
+Sem internet, ou se o EXE foi baixado no Android: o APK R566 já inclui o mesmo instalador R12 em um disco auxiliar. Baixe o [Windows-GPU-R12.qcow2](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.qcow2) diretamente no Android, ou abra **Settings > Graphics Center > Export Windows GPU R12 disk** para exportar o mesmo disco integrado. Importe o arquivo em **Disks**. Com a VM desligada, anexe-o como disco secundário (não substitua o disco Windows). Para uma nova instalação do driver, use temporariamente SimpleFB e desative VirtIO GPU. Inicie o Windows, abra Este Computador > WINGPU_R12 e execute o instalador como administrador. Depois desligue o Windows, reative VirtIO GPU e o backend compatível Native Context DRM/KGSL.
 
 [Passo a passo e comando PowerShell](docs/INSTALLATION.md#windows-r12).
 
