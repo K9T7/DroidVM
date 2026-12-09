@@ -1,6 +1,6 @@
 # DroidVM Universal | R566 + R13
 
-> **R12.1 available — corrected installation reported working by the REDMAGIC 10S Pro owner.** Use the [corrected QCOW2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) for new installations. The certificate import error has been addressed without changing the signed driver. The unchanged R566 APK still embeds the old installer: do not export it for fresh installations. Full GPU tests remain pending.
+> **R12.1 available — corrected installation reported working by the REDMAGIC 10S Pro owner.** Use the [corrected QCOW2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) for new installations. The certificate import error has been addressed without changing the signed driver. The unchanged R566 APK still embeds the old installer: do not export it for fresh installations. Partial validation is documented below; the experimental [R12.2 candidate](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry) fixes automatic Vulkan discovery.
 
 
 Unofficial Android VM manager fork with experimental Windows ARM64 Adreno 830 graphics integration.
@@ -14,9 +14,20 @@ Unofficial Android VM manager fork with experimental Windows ARM64 Adreno 830 gr
 - [Release files](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime): select only `DroidVM-R566-R13-reference.apk` with `SHA256SUMS.txt`; the runtime archive is a build input.
 - [R12.1 offline auxiliary disk (QCOW2)](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) · [SHA-256](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/SHA256SUMS.txt)
 - [R12.1 Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/DroidVM-GPU-Setup.exe)
-- [ARM64 pixel test](https://github.com/K9T7/droidvm-gpu-build/actions/runs/47952464366/artifacts/16119358718)
+- [ARM64 pixel test executable](https://github.com/K9T7/droidvm-gpu-build/releases/download/a830-gpu-test-v1/A830-GPU-Test.exe)
 
-Based on official 0.0.6.r566.g54005d71 with the reference device's R13 host binaries and wrapper, and the original R12 guest disk (superseded by the external R12.1 download). Package `cn.classfun.droidvr`. The owner of a REDMAGIC 10S Pro confirmed VM boot and internet via a newly created gVisor bridge. Full GPU diagnostic results for this APK remain pending. No other devices are validated.
+Based on official 0.0.6.r566.g54005d71 with the reference device's R13 host binaries and wrapper, and the original R12 guest disk (superseded by the external R12.1 download). Package `cn.classfun.droidvr`. The owner of a REDMAGIC 10S Pro confirmed VM boot and internet via a newly created gVisor bridge. Partial GPU validation is available; rendering coverage and performance measurements remain incomplete. No other devices are validated.
+
+## GPU validation
+
+| Test | Result |
+|---|---|
+| Direct3D 11 / Direct2D (R12.1) | Pixel correctness tests passed |
+| Vulkan (R12.2) | Automatic ICD discovery and instance creation passed; rendering evidence pending |
+| Direct3D 12 (R12.2) | Default adapter device creation passed at 11_0 and 11_1; rendering pending |
+| OpenGL / OpenCL (R12.2) | Accelerated OpenGL unverified; no OpenCL platform (-1001) |
+
+[Detailed GPU validation, methodology and limitations](docs/GPU-VALIDATION.md). No verified FPS measurements, benchmark scores, screenshots or video have been published yet.
 
 ## Quick start
 
