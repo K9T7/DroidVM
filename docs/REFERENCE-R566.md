@@ -22,10 +22,14 @@ Original input archive and manifest hashes are enforced in [prepare-reference-ho
 
 ## Validation and limits
 
-CI verified the runtime, archive manifest, wrapper arguments, APK package, APK signature, embedded R12 disk and JVM tests. Device owner confirmed VM boot and internet after creating a new gVisor network. Exact cause of the old NIC refusal remains unknown. Graphics tests on this APK remain pending. The upstream translation lint previously failed on two added Graphics Center strings; do not interpret the passed build as all checks passing.
+CI verified the runtime, archive manifest, wrapper arguments, APK package, APK signature, embedded R12 disk and JVM tests. Device owner confirmed VM boot and internet after creating a new gVisor network. Exact cause of the old NIC refusal remains unknown. Partial graphics validation is documented in [GPU-VALIDATION.md](GPU-VALIDATION.md); other devices and sustained testing remain unverified. The upstream translation lint previously failed on two added Graphics Center strings; do not interpret the passed build as all checks passing.
 
 The previous tag-triggered upstream release workflow produced a separate APK without the reference integration. It is not the tested R566 build. The new publishing workflow promotes only the verified CI artifact. The original tag and build input remain immutable.
 
-## R12.1 external installer update
+## Historical R12.1 external installer update
 
-The unchanged APK embeds the original R12 installer. Use the external corrected [QCOW2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) for new installs. Source cf1af2e1edb546de561774aa2f457e3e96c65792; CI run 48379459210; signed driver bytes unchanged. Reference owner reported successful corrected installation; full GPU diagnostics remain pending.
+The unchanged APK embeds the original R12 installer. R12.1 previously supplied the external corrected [QCOW2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) for new installs. Source cf1af2e1edb546de561774aa2f457e3e96c65792; CI run 48379459210; signed driver bytes unchanged. Reference owner reported successful corrected installation; Direct3D 11/Direct2D pixel tests subsequently passed.
+
+## Current R12.2 external package
+
+[Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry) · [source](https://github.com/K9T7/droidvm-gpu-build/tree/0f60a61b618044b35a3d039a0164473dcc0d0385) · [CI](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48405469961). R12.2 preserves SYS/DLL bytes, fixes ICD path, updates INF and regenerates test-signed catalog. Version 20.15.2.0, installation and Vulkan rendering demonstrated. External disk SHA-256 0cd62be8d33d9cf3a918113dacd45fbc3bea15bae99e87d7927ccea1ab396552. The original APK and runtime build input remain unchanged.

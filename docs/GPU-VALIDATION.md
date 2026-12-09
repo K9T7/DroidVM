@@ -25,7 +25,7 @@ WARP comparison also passed clear, draw and blend; hardware results were reporte
 
 ## Vulkan — R12.2
 
-[Experimental driver candidate](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry); binary driver unchanged from R12.1, manifest path corrected and package re-signed for testing. The Windows system loader (1.3.301) discovered the ICD via PnP without explicit driver overrides.
+[Current recommended experimental driver](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry); binary driver unchanged from R12.1, manifest path corrected and package re-signed for testing. The Windows system loader (1.3.301) discovered the ICD via PnP without explicit driver overrides.
 
 ```text
 Found ICD manifest file ...\freedreno_icd.aarch64.json, version 1.0.1
@@ -78,4 +78,4 @@ Repeat the Direct3D 11 pixel suite on R12.2, explicitly select the Adreno adapte
 
 ## Scope
 
-The R566 APK and existing recommended R12.1 release downloads are unchanged. R12.2 is documented as a separate experimental candidate. No new driver features are claimed by this report. Personal identifiers from the original DxDiag are omitted.
+The R566 APK and original runtime archive are unchanged. R12.2 is the recommended external package on the reference device; R12.1 is retained for rollback. No new driver features are claimed by this report. Personal identifiers from the original DxDiag are omitted.

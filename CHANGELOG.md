@@ -1,10 +1,19 @@
 # Changelog
 
+## 2026-12-09 — R12.2 external driver (recommended on reference device)
+
+- Corrected Windows-relative Vulkan ICD manifest; driver version 20.15.2.0; SYS/DLL unchanged, catalog regenerated/test-signed.
+- Installation, automatic Vulkan discovery, Adreno enumeration and Vulkan Cube rendering demonstrated on REDMAGIC 10S Pro.
+- D3D12 default adapter device creation at FL 11_0/11_1; higher levels unsupported. OpenGL native unverified, OpenCL unavailable.
+- R12.1 retained for recovery; APK R566 unchanged. Updated bilingual installation walkthrough, downloads, checksums and test documentation.
+
+[Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry) | [GPU validation](docs/GPU-VALIDATION.md)
+
 ## 2026-12-09 — R12.1 installer hotfix
 
 - Certificate import fallback, exact Driver Store verification and explicit installer failure handling; no automatic restart.
 - Original signed graphics binaries unchanged; reference owner reported successful installation.
-- Corrected external QCOW2 supersedes the old embedded R12 disk. APK R566 unchanged; full GPU diagnostics pending.
+- Corrected external QCOW2 supersedes the old embedded R12 disk. APK R566 unchanged; subsequently superseded by R12.2.
 
 [Download R12.1](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) | [Build](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48379459210)
 
@@ -15,7 +24,7 @@
 - R12 auxiliary disk preserved; separate Android package cn.classfun.droidvr.
 - Reference device: app, VM start, gVisor network and internet confirmed.
 - Workaround: replace failing network interface with a new gVisor bridge and unique name.
-- Pending: DirectX/Vulkan/OpenGL/OpenCL and rendering tests on this APK.
+- At initial publication, graphics tests were pending; see the later entries and validation report.
 
 [Verified build](https://github.com/K9T7/DroidVM/actions/runs/48192759768) | [Source](https://github.com/K9T7/DroidVM/commit/d0b12cba904d3e20d708e8f028c8dd4159e450ed)
 

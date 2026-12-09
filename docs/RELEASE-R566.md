@@ -1,19 +1,20 @@
-# R566 Reference — R13 host + R12.1 installer
+# DroidVM R566 reference | R13 host + R12.2 external GPU driver
 
-> **R12.1 available — corrected installation reported working by the REDMAGIC 10S Pro owner.** Use the [corrected QCOW2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) for new installations. The certificate import error has been addressed without changing the signed driver. The unchanged R566 APK still embeds the old installer: do not export it for fresh installations. Full GPU tests remain pending.
+Latest device-tested combination for REDMAGIC 10S Pro: R566 APK (unchanged), R13 host and external Windows ARM64 R12.2 (20.15.2.0). Installation, automatic Vulkan ICD discovery, Adreno 830 enumeration and Vulkan Cube rendering confirmed. Experimental prerelease, not WHQL.
 
-## Downloads
+## Downloads / arquivos
 
-- [APK R566 original](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/DroidVM-R566-R13-reference.apk) · [APK checksum](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/SHA256SUMS.txt)
-- **[QCOW2 R12.1 corrigido / corrected offline disk](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2)** — 7.6 MB. A copy is also attached to this release as Windows-GPU-R12.qcow2.
-- [Setup.exe R12.1](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/DroidVM-GPU-Setup.exe) · [SHA-256 / full R12.1 files](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1)
+- [APK R566](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/DroidVM-R566-R13-reference.apk) · [APK SHA-256](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/SHA256SUMS.txt)
+- **[QCOW2 R12.2 — offline driver disk](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/Windows-GPU-R12.qcow2)** (7,602,176 bytes; external source of truth)
+- [Setup.exe R12.2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/DroidVM-GPU-Setup.exe) · [Driver checksums](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/SHA256SUMS.txt)
+- [Previous R12.1 / rollback](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1)
 
-Corrected QCOW2 SHA-256: 0bb941e6e8e900494a0448a287bb171e17009a426f9ea16b1d3f7e9ac28f1903.
+R12.2 QCOW2 SHA-256: `0cd62be8d33d9cf3a918113dacd45fbc3bea15bae99e87d7927ccea1ab396552`.
 
-The APK remains the exact original verified build. Its embedded old R12 disk is superseded. Use the external R12.1 disk instead; no APK reinstall required. The runtime tar.gz is a build input.
+Do not export the original R12 disk embedded in the unchanged APK. The runtime tar.gz is a build input. Windows is not included. Back up and shut down the VM; use SimpleFB temporarily, attach the new external QCOW2 as secondary disk or download Setup.exe inside Windows, run as administrator, shut down completely, then enable compatible VirtIO GPU / Native Context DRM-KGSL. See the full guides.
 
-With VM off, attach corrected QCOW2 as secondary disk. Boot SimpleFB with VirtIO GPU disabled, open WINGPU_R12 in Windows and execute Setup.exe as administrator. Shut down Windows completely, enable compatible VirtIO GPU / Native Context DRM-KGSL, boot and verify. No Windows image included.
+- [Tutorial PT-BR](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md) · [English](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.en.md)
+- [GPU validation and preliminary WebGL FPS](https://github.com/K9T7/DroidVM/blob/universal/docs/GPU-VALIDATION.md)
+- [APK CI](https://github.com/K9T7/DroidVM/actions/runs/48192759768) · [R12.2 CI](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48405469961) · [Credits](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md)
 
-- [Installation guide / guia](https://github.com/K9T7/DroidVM/blob/universal/docs/INSTALLATION.md)
-- [APK CI](https://github.com/K9T7/DroidVM/actions/runs/48192759768) · [R12.1 CI](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48379459210)
-- [Credits](https://github.com/K9T7/DroidVM/blob/universal/docs/CREDITS.md)
+R12.1 Direct3D 11/Direct2D pixel tests passed; R12.2 D3D12 creation passed at FL 11_0/11_1 only. Native OpenGL unverified and OpenCL unavailable. No claims of complete gaming compatibility or sustained benchmark performance.

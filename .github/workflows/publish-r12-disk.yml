@@ -1,4 +1,4 @@
-name: Publish verified R12.1 auxiliary disk
+name: Publish verified R12.2 auxiliary disk
 on:
   push:
     branches: [universal]
@@ -19,14 +19,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Download exact R12.1 disk and verify
+      - name: Download exact R12.2 disk and verify
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = K9T7/DroidVM
           mkdir -p dist /tmp/r12-published
-          gh release download r12-installer-fix1 -R K9T7/droidvm-gpu-build -p Windows-GPU-R12.qcow2 -D dist
+          gh release download r12-vulkan-fix2-retry -R K9T7/droidvm-gpu-build -p Windows-GPU-R12.qcow2 -D dist
           cd dist
-          echo '0bb941e6e8e900494a0448a287bb171e17009a426f9ea16b1d3f7e9ac28f1903  Windows-GPU-R12.qcow2' | sha256sum -c -
+          echo '0cd62be8d33d9cf3a918113dacd45fbc3bea15bae99e87d7927ccea1ab396552  Windows-GPU-R12.qcow2' | sha256sum -c -
           sha256sum Windows-GPU-R12.qcow2 > Windows-GPU-R12.sha256
       - name: Replace known obsolete disk and checksum and verify
         run: |
@@ -38,7 +38,7 @@ jobs:
               echo "$name already current"
             elif [ -z "$actual" ]; then
               gh release upload "$TAG" "dist/$name" -R "$GITHUB_REPOSITORY"
-            elif { [ "$name" = Windows-GPU-R12.qcow2 ] && [ "$actual" = sha256:5ac4133fcaefbfeb4e9bac667adf106d4c3e6932231e7291a547ad5fb77bb2fc ]; } || { [ "$name" = Windows-GPU-R12.sha256 ] && [ "$actual" = sha256:d67c3bd2191a5d755837a62c2a04cb9b0597a0c9455be9175b8a6af81cb54b6d ]; }; then
+            elif { [ "$name" = Windows-GPU-R12.qcow2 ] && [ "$actual" = sha256:0bb941e6e8e900494a0448a287bb171e17009a426f9ea16b1d3f7e9ac28f1903 ]; } || { [ "$name" = Windows-GPU-R12.sha256 ] && [ "$actual" = sha256:4c0c25b83686d957dbfd05e85b876ad888ccb088db394272bd1d414ccaf39b77 ]; }; then
               gh release upload "$TAG" "dist/$name" -R "$GITHUB_REPOSITORY" --clobber
             else
               echo "Unexpected existing asset digest: $name $actual" >&2
@@ -48,4 +48,4 @@ jobs:
             cmp "dist/$name" "/tmp/r12-published/$name"
           done
           (cd /tmp/r12-published && sha256sum -c Windows-GPU-R12.sha256)
-          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --title 'DroidVM Universal R566 | R13 + R12.1 installer' --notes-file docs/RELEASE-R566.md
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --title 'DroidVM Universal R566 | R13 + R12.2 installer' --notes-file docs/RELEASE-R566.md

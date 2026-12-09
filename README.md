@@ -1,98 +1,80 @@
-# DroidVM Universal | R566 + R13
+# DroidVM Universal | Windows ARM64 no Android
 
-> **R12.1 disponível — instalação corrigida e confirmada pelo usuário do REDMAGIC 10S Pro.** Use o [QCOW2 corrigido](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) nas novas instalações. O erro de certificado 0x80070005 foi tratado sem alterar o driver assinado. O APK R566 permanece intacto e ainda contém o instalador antigo no Graphics Center: não o exporte para uma nova instalação. Validação e FPS preliminares publicados abaixo; a [R12.2 experimental](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry) corrige a descoberta automática do Vulkan.
+**R566 · Crosvm R13 · GPU Windows R12.2**
 
+[English](README.en.md) · [Instalação](docs/INSTALLATION.md) · [Testes e desempenho](docs/GPU-VALIDATION.md) · [Créditos](docs/CREDITS.md)
 
-**Windows 11 ARM64 no Android — integração experimental de GPU para Adreno 830.**
+Fork não oficial do [DroidVM](https://github.com/Droid-VM/DroidVM), com integração gráfica experimental para Adreno 830. Windows 11 ARM64 inicializado no REDMAGIC 10S Pro com Gunyah e aceleração Vulkan demonstrada. Não inclui uma licença ou imagem do Windows.
 
-[English](README.en.md) · [Projeto original](https://github.com/Droid-VM/DroidVM) · [Créditos](docs/CREDITS.md)
+> **Versão recomendada para o aparelho de referência:** APK R566 + host R13 + driver externo R12.2 (20.15.2.0). Instalação, descoberta automática do ICD Vulkan e Vulkan Cube confirmados em 09/12/2026. Ainda é uma pré-release experimental, não uma versão certificada ou universal.
 
-> Fork não oficial. O DroidVM, o daemon e a infraestrutura de virtualização são trabalho da comunidade upstream. Este fork integra e testa modificações de host e guest; não distribui o Windows.
+## 1. Downloads
 
-## Versão recomendada: R566 Reference
-
-| Componente | Versão |
+| Arquivo | Onde usar |
 |---|---|
-| Android | Base oficial 0.0.6.r566.g54005d71 |
-| Host | Crosvm R13 e bibliotecas do aparelho de referência |
-| Windows | R12.1 (instalador corrigido, ARM64, Adreno 830) |
-| Pacote Android | cn.classfun.droidvr |
-| Build validado | 48192759768 |
+| **[DroidVM APK R566](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/DroidVM-R566-R13-reference.apk)** | Android |
+| **[Disco auxiliar R12.2 (QCOW2)](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/Windows-GPU-R12.qcow2)** | Android, importar como disco secundário |
+| [Setup.exe R12.2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/DroidVM-GPU-Setup.exe) | Alternativa: baixar dentro do Windows |
+| [Hashes APK](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/SHA256SUMS.txt) · [Hashes driver](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/SHA256SUMS.txt) | Verificação dos downloads |
+| [Release do APK](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime) · [Release R12.2](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry) | Arquivos e notas |
+| [R12.1 (recuperação)](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) | Versão anterior |
+| [A830 GPU Test](https://github.com/K9T7/droidvm-gpu-build/releases/download/a830-gpu-test-v1/A830-GPU-Test.exe) | Diagnóstico no Windows ARM64 |
 
-**[Baixar APK diretamente](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/DroidVM-R566-R13-reference.apk)** · **[Baixar APK verificado (GitHub Actions, ZIP)](https://github.com/K9T7/DroidVM/actions/runs/48192759768/artifacts/16233021216)** · **[Releases e arquivos](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime)**
+**Atenção:** o APK R566 testado continua igual, com o disco R12 antigo embutido no Graphics Center. Não exporte esse disco para instalar a versão atual. Baixe o QCOW2 externo R12.2 acima. O arquivo runtime.tar.gz da release é entrada de compilação, não um instalador. Não precisa reinstalar o APK se já usa R566.
 
-O artefato da build acima é o APK testado no REDMAGIC 10S Pro. Na release, use apenas o arquivo chamado `DroidVM-R566-R13-reference.apk` com `SHA256SUMS.txt`. O arquivo `DroidVM-R566-runtime.tar.gz` é entrada de compilação, não é um instalador.
+## 2. Instalação rápida
 
-| Downloads complementares | Link |
-|---|---|
-| **Disco auxiliar R12.1 (recomendado, offline)** | [Windows-GPU-R12.qcow2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) · [SHA-256](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/SHA256SUMS.txt) |
-| Instalador de GPU R12.1 | [DroidVM-GPU-Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/DroidVM-GPU-Setup.exe) |
-| Driver R12.1: arquivos e hashes | [Release R12.1](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) |
-| Diagnóstico ARM64 | [A830-GPU-Test.exe (ARM64)](https://github.com/K9T7/droidvm-gpu-build/releases/download/a830-gpu-test-v1/A830-GPU-Test.exe) |
-| Compilação R566 | [Logs da build aprovada](https://github.com/K9T7/DroidVM/actions/runs/48192759768) |
+Requisitos: Android ARM64 13+ com root, hipervisor/kernel compatíveis e Windows 11 ARM64 instalado ou mídia legítima para instalá-lo. A GPU foi testada apenas no REDMAGIC 10S Pro.
 
-## Demonstração e desempenho
+1. Desligue a VM e faça backup do disco Windows, UEFI e configuração. Pare o daemon oficial antes de usar o fork; não desinstale o app oficial.
+2. Instale o APK R566 e conclua a configuração. Importe seu disco Windows ARM64 em **Disks** e associe à VM. Se ainda não tem Windows instalado, consulte o [guia](docs/INSTALLATION.md#2-preparar-o-windows-arm64).
+3. Em **Networks**, crie uma **gVisor bridge**, com nome exclusivo (ex.: dvbr13), NAT e DHCP. Inicie a rede e associe à VM desligada.
+4. Com a VM desligada, desative VirtIO GPU temporariamente e selecione SimpleFB. Importe e anexe o QCOW2 R12.2 como disco **secundário**, nunca como disco de boot.
+5. Inicie o Windows, abra **Este Computador > WINGPU_R12**, execute **DroidVM-GPU-Setup.exe** como administrador e confirme sucesso. Se o Windows tiver internet, pode baixar o Setup.exe diretamente e dispensar o disco auxiliar.
+6. Desligue o Windows completamente (não reinicie). Reative VirtIO GPU com Native Context DRM/KGSL compatível e inicie novamente.
+7. Execute dxdiag e confira Adreno 830, versão 20.15.2.0, WDDM 2.0. Consulte os [testes de verificação](docs/INSTALLATION.md#6-verificar-a-instalação).
 
-**Windows 11 ARM64 no REDMAGIC 10S Pro · Adreno 830 · Gunyah · Crosvm R13**
+**Já usa R12.1?** Faça o upgrade para R12.2 seguindo os passos 4–7; não é necessário remover o pacote antigo preventivamente. Se já usa 20.15.2.0 e funciona, não reinstale.
 
-Vulkan 1.4.358 via Mesa Turnip: inicialização, enumeração da Adreno 830 e renderização do Vulkan Cube demonstradas na R12.2. O vídeo fornecido mostra o cubo em movimento; não comprova conclusão dos 10.000 quadros.
+[**Tutorial completo — com alternativas, comandos e recuperação**](docs/INSTALLATION.md)
 
-| WebGL Aquarium — 720p | FPS observado |
+## 3. Demonstração e desempenho
+
+Vulkan 1.4.358 via Mesa Turnip: inicialização, enumeração da Adreno 830 e Vulkan Cube em movimento demonstrados na R12.2.
+
+| WebGL Aquarium — 1280 × 720 | FPS observado |
 |---|---:|
 | 100 peixes | 59 |
 | 1.000 peixes | 59 |
 | 5.000 peixes | 43 |
 | 10.000 peixes | 22 |
 
-Capturas da sessão anterior à R12.2, em 09/12/2026. Valores exibidos no instante da captura, não médias de benchmark. Edge reporta aceleração de WebGL, WebGPU e composição; o backend específico não foi identificado.
+Capturas anteriores à R12.2, consistentes com a sessão R12.1 de 09/12/2026. Valores exibidos no instante da captura, não médias; backend exato do navegador não capturado. O vídeo mostra o cubo em movimento, não a conclusão de 10.000 quadros.
 
 <!-- MEDIA-GALLERY -->
-Galeria e vídeo demonstrativo organizados para upload; consulte o [relatório técnico](docs/GPU-VALIDATION.md) para os resultados.
+Galeria e vídeo organizados para upload; a publicação dos arquivos binários ainda está pendente.
 <!-- MEDIA-GALLERY-END -->
 
-## Validação no aparelho
+## 4. Compatibilidade comprovada e limites
 
-| Teste | Situação |
+| Recurso | Situação |
 |---|---|
-| Aplicativo, daemon e inicialização da VM | Confirmados pelo usuário |
-| Rede gVisor e internet dentro da VM | Confirmadas pelo usuário |
-| Instalação R12.1 | Sucesso relatado no aparelho de referência |
-| Direct3D 11 / Direct2D (R12.1) | Testes de pixels aprovados |
-| Vulkan (R12.2) | Inicialização, enumeração e Vulkan Cube demonstrados |
-| Direct3D 12 (R12.2) | Criação do dispositivo em 11_0 e 11_1 aprovada; renderização pendente |
-| OpenGL / OpenCL (R12.2) | OpenGL nativo não validado; OpenCL sem plataforma (-1001) |
-| Outros aparelhos e GPUs | Não validados |
+| VM Windows e internet (gVisor) | Confirmadas no aparelho de referência |
+| R12.2 / Vulkan | Instalação, enumeração e renderização básica confirmadas |
+| Direct3D 11 / Direct2D | Testes de pixels aprovados na R12.1; reteste R12.2 pendente |
+| Direct3D 12 | Criação no adaptador padrão em FL 11_0 e 11_1; FL 12_0/12_1 falharam; renderização pendente |
+| WebGL / WebGPU | Edge reporta aceleração; WebGL Aquarium demonstrado; WebGPU sem teste de renderização |
+| OpenGL nativo | Não validado |
+| OpenCL | Nenhuma plataforma (-1001) |
+| Outros aparelhos, jogos, estabilidade prolongada | Não validados |
 
-[Resultados detalhados, metodologia e limitações dos testes](docs/GPU-VALIDATION.md). FPS preliminares registrados acima; estabilidade, médias e benchmarks padronizados ainda pendentes.
+O driver é test-signed, não WHQL. Memória gráfica anunciada pelo adaptador virtual não equivale a VRAM física. [Relatório detalhado](docs/GPU-VALIDATION.md).
 
-## Instalação rápida
+## 5. Desenvolvimento e documentação
 
-1. Desligue a VM e faça backup do disco Windows, da configuração e da UEFI. Não desinstale o app oficial.
-2. Pare o daemon do DroidVM oficial antes de iniciar o fork. Instale o APK R566 e conclua a configuração.
-3. Em **Networks**, crie uma rede **gVisor bridge**, com nome exclusivo (ex.: `dvbr13`), NAT e DHCP. Inicie a rede antes de anexá-la à VM.
-4. Importe ou configure o Windows ARM64 com os discos corretos. Não use o mesmo disco gravável em duas VMs simultaneamente.
-5. Se a VM apresentar `VM start was not admitted; reload state before retrying`, remova temporariamente a interface de rede e teste. Se funcionar, recrie a bridge gVisor com nome exclusivo.
-6. Se o Windows já usa R12, não reinstale o driver sem necessidade. Caso contrário, use o QCOW2 R12.1 corrigido. Leia o [guia de instalação](docs/INSTALLATION.md).
+- [Referência técnica, builds e hashes](docs/REFERENCE-R566.md) · [Histórico](CHANGELOG.md)
+- [Código host R13](https://github.com/K9T7/crosvm/tree/238e5857629254216295d1bde8d7c6cfaf324eb7) · [Código do pacote R12.2](https://github.com/K9T7/droidvm-gpu-build/tree/0f60a61b618044b35a3d039a0164473dcc0d0385)
+- [Build APK verificada](https://github.com/K9T7/DroidVM/actions/runs/48192759768) · [Build R12.2](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48405469961)
+- [Reportar problema](https://github.com/K9T7/DroidVM/issues) · [Wiki upstream](https://github.com/Droid-VM/DroidVM/wiki)
 
-Requer Android ARM64 13+ com root, virtualização de hardware e kernel compatíveis. A aceleração Adreno 830 é experimental. APK assinado para desenvolvimento: não substitui o aplicativo oficial nem garante atualização sobre outra assinatura.
-
-## Como executar o instalador dentro do Windows
-
-O Setup.exe é um aplicativo Windows, não Android. Se a VM já tem internet, abra o navegador **dentro do Windows ARM64** e baixe o [instalador R12.1](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/DroidVM-GPU-Setup.exe) na pasta Downloads. Clique com o botão direito e escolha **Executar como administrador**.
-
-Sem internet, ou se o EXE foi baixado no Android: use o novo disco auxiliar externo; o APK R566 contém apenas o instalador antigo. Baixe o [Windows-GPU-R12.qcow2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) diretamente no Android (R12.1 corrigido). Importe o arquivo em **Disks**. Com a VM desligada, anexe-o como disco secundário (não substitua o disco Windows). Para uma nova instalação do driver, use temporariamente SimpleFB e desative VirtIO GPU. Inicie o Windows, abra Este Computador > WINGPU_R12 e execute o instalador como administrador. Depois desligue o Windows, reative VirtIO GPU e o backend compatível Native Context DRM/KGSL.
-
-[Passo a passo e comando PowerShell](docs/INSTALLATION.md#windows-r12).
-
-## Código e documentação
-
-- [Guia de instalação, rede e recuperação](docs/INSTALLATION.md)
-- [Arquitetura, revisões e hashes do R566](docs/REFERENCE-R566.md)
-- [Histórico e versões anteriores](CHANGELOG.md)
-- [Créditos e licenças](docs/CREDITS.md)
-- [R13 host](https://github.com/K9T7/crosvm/tree/238e5857629254216295d1bde8d7c6cfaf324eb7) · [R12 guest](https://github.com/K9T7/droidvm-gpu-build/tree/63df36a26dd114ee37f5b210edb3edc2a3e2cd5f)
-- [Relatar erro neste fork](https://github.com/K9T7/DroidVM/issues) · [Projeto upstream e wiki](https://github.com/Droid-VM/DroidVM/wiki)
-
-A branch principal `universal` acompanha a base R566; a build testada permanece fixada em [d0b12cb](https://github.com/K9T7/DroidVM/commit/d0b12cba904d3e20d708e8f028c8dd4159e450ed). Experimentos v0.1/v0.2 estão arquivados e não são recomendados para nova instalação. O [workflow de build](.github/workflows/build.yml) verifica os binários R13, o wrapper e o disco R12.
-
-GPL-3.0-or-later; veja [LICENSE.txt](LICENSE.txt), [LICENSING.md](LICENSING.md) e os avisos originais.
+Pacote Android: cn.classfun.droidvr, assinatura de desenvolvimento. O código do APK testado permanece fixado em [d0b12cb](https://github.com/K9T7/DroidVM/commit/d0b12cba904d3e20d708e8f028c8dd4159e450ed). Builds anteriores v0.1/v0.2 são experimentos arquivados. Créditos e licenças upstream preservados: [GPL-3.0-or-later](LICENSE.txt), [LICENSING.md](LICENSING.md), [CREDITS.md](docs/CREDITS.md).

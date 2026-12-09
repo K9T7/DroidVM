@@ -1,73 +1,130 @@
-# R566 — instalação, rede e recuperação
+# Instalação do DroidVM — R566 + R13 + R12.2
 
-> **R12.1 disponível — instalação corrigida e confirmada pelo usuário do REDMAGIC 10S Pro.** Use o [QCOW2 corrigido](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) nas novas instalações. O erro de certificado 0x80070005 foi tratado sem alterar o driver assinado. O APK R566 permanece intacto e ainda contém o instalador antigo no Graphics Center: não o exporte para uma nova instalação. Testes gráficos completos ainda pendentes.
+Este guia separa a instalação do aplicativo Android, o Windows e o driver gráfico. **Não é necessário um PC** se você já tem um Windows ARM64 inicializável ou consegue prepará-lo pelo fluxo upstream. A imagem do Windows não é distribuída aqui.
 
+## 1. Antes de começar
 
-## Antes de instalar
+- Aparelho ARM64 com Android 13+, root funcional, Gunyah/kernel compatíveis. REDMAGIC 10S Pro (Adreno 830) é o único aparelho validado para esta configuração.
+- Faça backup com a VM desligada: disco de boot QCOW2, UEFI e configuração. Tenha espaço suficiente para o backup e para o Windows.
+- Se usa root temporário, reiniciar o celular pode perdê-lo. Não reinicie o Android para instalar o driver.
+- Pare a VM e o daemon do DroidVM oficial antes de iniciar o fork. O fork tem pacote cn.classfun.droidvr separado; não desinstale o original ou apague dados para resolver conflito de assinatura.
 
-- Android ARM64 13+, root e um hipervisor compatível. O perfil de GPU deste fork é experimental para Adreno 830.
-- Faça backup do Windows QCOW2, UEFI e configuração com a VM desligada.
-- Pare o daemon oficial antes de executar o fork. O pacote cn.classfun.droidvr é separado; não desinstale o oficial. Não execute dois daemons root simultaneamente.
-- O APK tem assinatura de desenvolvimento. Não desinstale um app com dados para contornar um erro de assinatura.
+### Baixe os arquivos certos
 
-## Download
+| Arquivo | Função |
+|---|---|
+| [DroidVM-R566-R13-reference.apk](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/DroidVM-R566-R13-reference.apk) | Instalar no Android |
+| [Windows-GPU-R12.qcow2 — R12.2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/Windows-GPU-R12.qcow2) | Disco auxiliar para instalar o driver offline |
+| [DroidVM-GPU-Setup.exe — R12.2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/DroidVM-GPU-Setup.exe) | Alternativa, se o Windows já tem internet |
 
-Use o [APK verificado da build 48192759768](https://github.com/K9T7/DroidVM/actions/runs/48192759768/artifacts/16233021216) ou o arquivo `DroidVM-R566-R13-reference.apk` com `SHA256SUMS.txt` na [release R566](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime), ou [baixe o APK diretamente](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/DroidVM-R566-R13-reference.apk).
+O APK contém o antigo disco R12 no Graphics Center: **não use a exportação embutida para uma instalação nova**. O QCOW2 externo contém somente o instalador, não o Windows. O arquivo runtime.tar.gz é insumo de compilação, não deve ser instalado. Não precisa baixar o EXE se usar o QCOW2.
 
-Termux:
+Verificação opcional, mas recomendada no Termux (download em Download; nomes devem coincidir):
 
 ```sh
-gh run download 48192759768 -R K9T7/DroidVM -n DroidVM-R566-R13-reference -D /sdcard/Download/DroidVM-R566
-cd /sdcard/Download/DroidVM-R566
-sha256sum -c SHA256SUMS.txt
+termux-setup-storage
+cd ~/storage/downloads
+sha256sum DroidVM-R566-R13-reference.apk Windows-GPU-R12.qcow2
 ```
 
-## Rede: solução testada no aparelho de referência
+Compare os valores de cada arquivo:
 
-1. Termine a configuração do app. Crie uma nova rede em Networks, tipo gVisor bridge, nome de bridge exclusivo (ex.: dvbr13), NAT e DHCP.
-2. Inicie a rede separadamente. Associe-a à VM desligada e inicie a VM.
-3. Se aparecer VM start was not admitted; reload state before retrying, remova a interface da VM temporariamente. Se ela iniciar, revise a configuração de rede e crie outra bridge exclusiva.
-4. No Windows, teste a conexão. A rede gVisor e internet foram confirmadas pelo usuário; o motivo exato da falha da interface anterior não foi determinado.
+- APK: `62666974f5eb94cf0b2ff23d4bc140bc2e174f2c3b61e0fba700986bcb89cceb`
+- QCOW2 R12.2: `0cd62be8d33d9cf3a918113dacd45fbc3bea15bae99e87d7927ccea1ab396552`
 
-## Windows R12
+Se forem diferentes, não instale. [Hashes oficiais do APK](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/SHA256SUMS.txt) · [Hashes do pacote R12.2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/SHA256SUMS.txt).
 
-Se o driver R12 já está instalado, mantenha-o. Para uma nova instalação, faça backup da VM desligada, desative temporariamente VirtIO GPU e use SimpleFB para ter uma tela funcional durante a instalação.
+## 2. Preparar o Windows ARM64
+
+**Se já tem Windows funcionando:** instale o APK R566 no Android e conclua a configuração do app/daemon. Em Disks, importe seu disco Windows, configure uma VM com a UEFI e os parâmetros compatíveis do ambiente anterior. Use um backup antes de migrar. Nunca use o mesmo disco gravável em duas VMs simultaneamente.
+
+**Se ainda não tem Windows:** obtenha mídia oficial ARM64 da [Microsoft](https://www.microsoft.com/software-download/windows11arm64) e siga o [guia upstream do DroidVM](https://github.com/Droid-VM/DroidVM/wiki) para criar o disco de boot, configurar UEFI e instalar o Windows com os drivers de armazenamento/entrada adequados. O pacote GPU não instala o sistema operacional; esta etapa depende da configuração do aparelho e não foi revalidada do zero com o APK R566. Comece em SimpleFB, com VirtIO GPU desativado, até ter um Windows funcional.
+
+A configuração observada no aparelho de referência usou cerca de 8 GB de RAM para a VM. Ajuste a RAM e CPUs conforme seu aparelho e deixe recursos para o Android; não copie essa quantidade para aparelhos com pouca RAM.
+
+## 3. Configurar a internet
+
+1. No app, abra Networks e crie uma rede do tipo **gVisor bridge**.
+2. Defina um nome exclusivo, por exemplo dvbr13. Habilite NAT e DHCP.
+3. Inicie a rede. Com a VM desligada, associe a interface a essa rede.
+4. Inicie a VM e teste o navegador no Windows.
+
+Se aparecer `VM start was not admitted; reload state before retrying`, desligue a VM, remova temporariamente a interface de rede e tente iniciar. Se funcionar, recrie a bridge exclusiva e associe novamente. A causa exata da falha anterior não foi determinada. Sem internet, continue pelo método B.
+
+## 4. Preparar a instalação do driver R12.2
+
+<a id="windows-r12"></a>
+
+Se o driver atual já for 20.15.2.0 e funcionar, pule para a verificação. Para R12/R12.1 ou instalação nova:
+
+1. Desligue o Windows completamente.
+2. Nas configurações gráficas da VM, selecione **SimpleFB** e desative VirtIO GPU temporariamente.
+3. Escolha **apenas um** dos métodos abaixo. Ambos instalam o mesmo pacote R12.2. Não remova os drivers antigos preventivamente.
 
 ### Método A — Windows com internet
 
-1. Inicie a VM Windows ARM64 e abra Edge ou outro navegador **dentro do Windows**, não no Android.
-2. Baixe [DroidVM-GPU-Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/DroidVM-GPU-Setup.exe) para Downloads. Consulte também os [hashes da release R12.1](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/SHA256SUMS.txt).
-3. No Explorador de Arquivos, abra Downloads, clique com o botão direito no instalador e selecione Executar como administrador.
+1. Inicie o Windows em SimpleFB.
+2. No navegador **dentro do Windows**, baixe [Setup.exe R12.2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/DroidVM-GPU-Setup.exe).
+3. Abra Downloads no Explorador, clique com o botão direito em DroidVM-GPU-Setup.exe e selecione **Executar como administrador**. Confirme a elevação.
+4. Aguarde o resultado do instalador. Se falhar, vá à seção de recuperação.
 
-### Método B — sem internet no Windows (QCOW2 pronto para download)
+### Método B — offline, usando o disco auxiliar
 
-1. Baixe [Windows-GPU-R12.qcow2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) no Android. Use apenas a versão R12.1.
-2. Salve o arquivo na pasta Download ou outra pasta acessível. Confira o [SHA-256](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/SHA256SUMS.txt) se baixou a imagem. O disco contém o instalador R12.1 e não é uma imagem de boot do Windows.
-3. Importe o arquivo no gerenciador **Disks**. Nas configurações de armazenamento da VM, adicione-o como disco secundário, mantendo o disco de boot do Windows intacto.
-4. Inicie o Windows. Abra o Explorador de Arquivos > Este Computador > **WINGPU_R12**. Clique com o botão direito em `DroidVM-GPU-Setup.exe` e escolha Executar como administrador.
-5. Alternativamente, abra PowerShell no Windows e execute:
+1. No Android, baixe o [QCOW2 R12.2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-vulkan-fix2-retry/Windows-GPU-R12.qcow2).
+2. Com a VM desligada, importe esse arquivo em **Disks**.
+3. Abra as configurações de armazenamento da VM e adicione o disco auxiliar como **segundo disco**, sem remover ou substituir o disco Windows.
+4. Inicie a VM em SimpleFB. No Windows, abra Explorador > Este Computador > **WINGPU_R12**.
+5. Clique com o botão direito em DroidVM-GPU-Setup.exe e selecione **Executar como administrador**.
+
+Alternativa em PowerShell dentro do Windows:
 
 ```powershell
 $v = Get-Volume -FileSystemLabel WINGPU_R12 -ErrorAction Stop
-if (-not $v.DriveLetter) { throw "O disco auxiliar precisa de uma letra de unidade." }
+if (-not $v.DriveLetter) { throw "O disco auxiliar precisa de uma letra." }
 $exe = "$($v.DriveLetter):\DroidVM-GPU-Setup.exe"
-Start-Process -FilePath $exe -Verb RunAs -Wait
+if (-not (Test-Path $exe)) { throw "Instalador nao encontrado." }
+$p = Start-Process -FilePath $exe -Verb RunAs -Wait -PassThru
+"Installer exit code: $($p.ExitCode)"
 ```
 
-Se o volume não aparecer, verifique se o QCOW2 foi anexado e reconhecido no Gerenciamento de Disco. Não inicialize, formate ou modifique o disco de boot.
+Se WINGPU_R12 não aparecer, confira se anexou o QCOW2 correto. Não formate, inicialize ou altere o disco de boot.
 
-### Depois de instalar (ambos os métodos)
+## 5. Ativar a GPU
 
-- O driver é test-signed, não WHQL. O instalador verifica o pacote no Driver Store e trata TESTSIGNING quando necessário. Em caso de falha, mantenha SimpleFB e consulte C:\ProgramData\DroidVM-GPU\install.log. Desligue completamente, não use Reiniciar.
-- Desligue o Windows completamente. Reative VirtIO GPU e o backend compatível Native Context DRM/KGSL. Inicie novamente.
-- Verifique com dxdiag e [A830-GPU-Test](https://github.com/K9T7/droidvm-gpu-build/actions/runs/47952464366/artifacts/16119358718). Um resultado WARP/software não valida renderização de hardware.
+O driver é assinado para teste, não WHQL; o instalador trata a configuração de teste quando necessário. Se o instalador falhar, mantenha SimpleFB e consulte o log; não force assinatura nem desative proteções do Android.
 
-O EXE isolado baixado no Android não pode ser executado no Android. Se preferir, use uma pasta compartilhada já funcional para copiá-lo ao guest; o método B evita depender dessa configuração.
+1. Após instalação bem-sucedida, **desligue** o Windows pelo menu Iniciar (não escolha Reiniciar). Espere a VM parar.
+2. Nas configurações da VM, reative **VirtIO GPU** e o backend **Native Context DRM/KGSL** compatível com Adreno 830. Não confunda o backend nativo com SimpleFB. Use o perfil compatível disponível no app.
+3. Inicie o Windows. O disco auxiliar pode ser retirado da configuração com a VM desligada após a instalação; mantenha o disco de boot.
 
-## Recuperação
+## 6. Verificar a instalação
 
-Se a interface gráfica falhar, volte para SimpleFB e use o desinstalador R12 ou restaure o backup. Não reinicie o celular nem modifique módulos do kernel apenas para corrigir a rede. O daemon grava `/data/data/cn.classfun.droidvr/cache/daemon.log`; os logs individuais usam `cache/console_<vm_id>_stdio.log`. Remova informações privadas antes de enviar logs ao [issue tracker](https://github.com/K9T7/DroidVM/issues).
+No PowerShell dentro do Windows:
 
-## Compilar
+```powershell
+Get-CimInstance Win32_VideoController |
+  Format-Table Name, DriverVersion, Status -AutoSize
+```
 
-A build oficial do fork é `.github/workflows/build.yml`, acionada manualmente. Ela usa submódulos fixos, JDK 21, Android SDK/NDK, Node na versão indicada em webui/.node-version, Python e ferramentas qemu-utils/dosfstools/mtools. Prepara R12, baixa a entrada R566 e valida os hashes antes de compilar. Uma simples build Gradle sem esse preparo **não** produz o APK R13 equivalente.
+Esperado: Qualcomm Adreno 830 (DroidVM, unofficial build), 20.15.2.0, Status OK. O adaptador básico Microsoft pode aparecer adicionalmente. Execute dxdiag > Exibir para conferir WDDM 2.0, nível máximo 11_1 e DDI 12. Não confunda DDI 12 com Feature Level 12_0.
+
+Para verificar Direct3D 11, baixe [A830-GPU-Test.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/a830-gpu-test-v1/A830-GPU-Test.exe) dentro do Windows e execute. Confira o bloco HARDWARE (não apenas WARP). Resultados de pixels da R12.1 estão no [relatório](GPU-VALIDATION.md).
+
+Para Vulkan, use as ferramentas Windows ARM64 do [Vulkan SDK](https://vulkan.lunarg.com/sdk/home) (opcional; não substitua o driver). Execute vulkaninfo --summary ou vulkaninfoSDK.exe --summary, conforme o nome disponível, e vkcube.exe. Esperado: Adreno 830 / Mesa Turnip / Vulkan 1.4.358 e cubo renderizado. A instalação de SDK não é necessária para rodar o Windows normalmente. O SDK foi usado como ferramenta de diagnóstico; não configure overrides de ICD para simular sucesso.
+
+## 7. Recuperação e problemas comuns
+
+| Problema | Ação |
+|---|---|
+| Instalação falha | Mantenha SimpleFB; veja C:\ProgramData\DroidVM-GPU\install.log |
+| Tela preta/crash após ativar GPU | Desligue a VM, volte para SimpleFB, restaure o backup ou use procedimento de recuperação apropriado |
+| Versão anterior continua ativa | Confira se executou o pacote externo R12.2; verifique o log e desligue completamente. Não remova todos os drivers à força |
+| R12.2 não funciona no seu aparelho | Restaure o backup; [R12.1 anterior](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) está disponível. Downgrade sobre pacote mais novo pode exigir recuperação apropriada, não é garantido por executar o instalador antigo |
+| Não há internet | Use o método B e revise gVisor |
+| Não há OpenCL | Limitação conhecida da R12.2; não é erro de instalação |
+
+Logs Android: `/data/data/cn.classfun.droidvr/cache/daemon.log` e `cache/console_<vm_id>_stdio.log`. Remova dados pessoais antes de enviar logs em [Issues](https://github.com/K9T7/DroidVM/issues).
+
+## 8. Compilação (desenvolvedores)
+
+A build do APK R566 usa [.github/workflows/build.yml](../.github/workflows/build.yml), submódulos fixos, JDK 21, Android SDK/NDK, Node (webui/.node-version), Python e qemu-utils/dosfstools/mtools. Prepara o disco histórico R12 embutido e baixa o runtime R566 com verificação de hashes. Uma build Gradle simples não reproduz a integração R13. A atualização externa R12.2 não modifica o APK. [Referência técnica](REFERENCE-R566.md).
