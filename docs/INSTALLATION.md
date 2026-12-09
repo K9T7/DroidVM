@@ -1,6 +1,6 @@
 # R566 — instalação, rede e recuperação
 
-> **Aviso de instalação R12:** em uma instalação limpa, o Setup.exe original pode parar com `Import-Certificate: 0x80070005` antes de registrar o driver. Não use o instalador antigo (inclusive o QCOW2 integrado ao APK) para uma nova instalação. A correção R12.1 está em [compilação e validação](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48379459210); quando a publicação for concluída, use os arquivos da [release R12.1](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1). O APK R566 não precisa ser reinstalado. Instalação ARM64 e GPU ainda precisam de teste no aparelho.
+> **R12.1 disponível — instalação corrigida e confirmada pelo usuário do REDMAGIC 10S Pro.** Use o [QCOW2 corrigido](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) nas novas instalações. O erro de certificado 0x80070005 foi tratado sem alterar o driver assinado. O APK R566 permanece intacto e ainda contém o instalador antigo no Graphics Center: não o exporte para uma nova instalação. Testes gráficos completos ainda pendentes.
 
 
 ## Antes de instalar
@@ -36,13 +36,13 @@ Se o driver R12 já está instalado, mantenha-o. Para uma nova instalação, fa�
 ### Método A — Windows com internet
 
 1. Inicie a VM Windows ARM64 e abra Edge ou outro navegador **dentro do Windows**, não no Android.
-2. Baixe [DroidVM-GPU-Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) para Downloads. Consulte também os [hashes da release R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1).
+2. Baixe [DroidVM-GPU-Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/DroidVM-GPU-Setup.exe) para Downloads. Consulte também os [hashes da release R12.1](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/SHA256SUMS.txt).
 3. No Explorador de Arquivos, abra Downloads, clique com o botão direito no instalador e selecione Executar como administrador.
 
 ### Método B — sem internet no Windows (QCOW2 pronto para download)
 
-1. Baixe [Windows-GPU-R12.qcow2](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) no Android. Use apenas a versão R12.1, quando publicada.
-2. Salve o arquivo na pasta Download ou outra pasta acessível. Confira o [SHA-256](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) se baixou a imagem. O disco contém apenas o instalador R12 e não é uma imagem de boot do Windows.
+1. Baixe [Windows-GPU-R12.qcow2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) no Android. Use apenas a versão R12.1.
+2. Salve o arquivo na pasta Download ou outra pasta acessível. Confira o [SHA-256](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/SHA256SUMS.txt) se baixou a imagem. O disco contém o instalador R12.1 e não é uma imagem de boot do Windows.
 3. Importe o arquivo no gerenciador **Disks**. Nas configurações de armazenamento da VM, adicione-o como disco secundário, mantendo o disco de boot do Windows intacto.
 4. Inicie o Windows. Abra o Explorador de Arquivos > Este Computador > **WINGPU_R12**. Clique com o botão direito em `DroidVM-GPU-Setup.exe` e escolha Executar como administrador.
 5. Alternativamente, abra PowerShell no Windows e execute:
@@ -58,7 +58,7 @@ Se o volume não aparecer, verifique se o QCOW2 foi anexado e reconhecido no Ger
 
 ### Depois de instalar (ambos os métodos)
 
-- O driver é test-signed, não WHQL. A instalação pode requerer TESTSIGNING e reinicialização do guest; siga as instruções do instalador.
+- O driver é test-signed, não WHQL. O instalador verifica o pacote no Driver Store e trata TESTSIGNING quando necessário. Em caso de falha, mantenha SimpleFB e consulte C:\ProgramData\DroidVM-GPU\install.log. Desligue completamente, não use Reiniciar.
 - Desligue o Windows completamente. Reative VirtIO GPU e o backend compatível Native Context DRM/KGSL. Inicie novamente.
 - Verifique com dxdiag e [A830-GPU-Test](https://github.com/K9T7/droidvm-gpu-build/actions/runs/47952464366/artifacts/16119358718). Um resultado WARP/software não valida renderização de hardware.
 

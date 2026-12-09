@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-09 — R12.1 installer hotfix
+
+- Certificate import fallback, exact Driver Store verification and explicit installer failure handling; no automatic restart.
+- Original signed graphics binaries unchanged; reference owner reported successful installation.
+- Corrected external QCOW2 supersedes the old embedded R12 disk. APK R566 unchanged; full GPU diagnostics pending.
+
+[Download R12.1](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) | [Build](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48379459210)
+
 ## 2026-12-08 — R566 Reference (recommended development build)
 
 - Exact upstream app and daemon revision from the reference phone.

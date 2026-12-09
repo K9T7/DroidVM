@@ -25,3 +25,7 @@ Original input archive and manifest hashes are enforced in [prepare-reference-ho
 CI verified the runtime, archive manifest, wrapper arguments, APK package, APK signature, embedded R12 disk and JVM tests. Device owner confirmed VM boot and internet after creating a new gVisor network. Exact cause of the old NIC refusal remains unknown. Graphics tests on this APK remain pending. The upstream translation lint previously failed on two added Graphics Center strings; do not interpret the passed build as all checks passing.
 
 The previous tag-triggered upstream release workflow produced a separate APK without the reference integration. It is not the tested R566 build. The new publishing workflow promotes only the verified CI artifact. The original tag and build input remain immutable.
+
+## R12.1 external installer update
+
+The unchanged APK embeds the original R12 installer. Use the external corrected [QCOW2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) for new installs. Source cf1af2e1edb546de561774aa2f457e3e96c65792; CI run 48379459210; signed driver bytes unchanged. Reference owner reported successful corrected installation; full GPU diagnostics remain pending.
