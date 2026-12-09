@@ -69,7 +69,39 @@ User screenshots from 19:35–19:37 on 2026-12-09, before the R12.2 Vulkan valid
 ## Media evidence
 
 <!-- MEDIA-GALLERY -->
-Eight user screenshots and an approximately 8-second Vulkan Cube video have been received and organized; binary media upload to the repository is pending. Screenshots support the observations above.
+![Vulkan Cube on Adreno 830 — R12.2](media/2026-12-09/vulkan-cube-adreno830.webp)
+
+**[Demo video — Vulkan Cube (8 s)](media/2026-12-09/vulkan-cube-demo.mp4)** · [MP4 download](https://raw.githubusercontent.com/K9T7/DroidVM/universal/docs/media/2026-12-09/vulkan-cube-demo.mp4)
+
+### Test gallery
+
+**Windows 11 ARM64**
+
+![Windows 11 ARM64](media/2026-12-09/windows-desktop.webp)
+
+**DxDiag R12.1 / WDDM 2.0**
+
+![DxDiag R12.1 / WDDM 2.0](media/2026-12-09/dxdiag-r12.1.webp)
+
+**Edge GPU status**
+
+![Edge GPU status](media/2026-12-09/edge-gpu-status.webp)
+
+**100 fish / 59 FPS**
+
+![100 fish / 59 FPS](media/2026-12-09/webgl-100-fish-59fps.webp)
+
+**1,000 fish / 59 FPS**
+
+![1,000 fish / 59 FPS](media/2026-12-09/webgl-1000-fish-59fps.webp)
+
+**5,000 fish / 43 FPS**
+
+![5,000 fish / 43 FPS](media/2026-12-09/webgl-5000-fish-43fps.webp)
+
+**10,000 fish / 22 FPS**
+
+![10,000 fish / 22 FPS](media/2026-12-09/webgl-10000-fish-22fps.webp)
 <!-- MEDIA-GALLERY-END -->
 
 ### Next validation steps

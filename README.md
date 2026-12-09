@@ -52,7 +52,25 @@ Vulkan 1.4.358 via Mesa Turnip: inicialização, enumeração da Adreno 830 e Vu
 Capturas anteriores à R12.2, consistentes com a sessão R12.1 de 09/12/2026. Valores exibidos no instante da captura, não médias; backend exato do navegador não capturado. O vídeo mostra o cubo em movimento, não a conclusão de 10.000 quadros.
 
 <!-- MEDIA-GALLERY -->
-Galeria e vídeo organizados para upload; a publicação dos arquivos binários ainda está pendente.
+![Vulkan Cube on Adreno 830 — R12.2](docs/media/2026-12-09/vulkan-cube-adreno830.webp)
+
+**[Vídeo demonstrativo — Vulkan Cube (8 s)](docs/media/2026-12-09/vulkan-cube-demo.mp4)** · [MP4 download](https://raw.githubusercontent.com/K9T7/DroidVM/universal/docs/media/2026-12-09/vulkan-cube-demo.mp4)
+
+### Galeria de testes
+
+| Windows 11 | DxDiag R12.1 |
+|---|---|
+| ![Desktop](docs/media/2026-12-09/windows-desktop.webp) | ![DxDiag](docs/media/2026-12-09/dxdiag-r12.1.webp) |
+
+| 100 fish · 59 FPS | 1,000 fish · 59 FPS |
+|---|---|
+| ![100 fish](docs/media/2026-12-09/webgl-100-fish-59fps.webp) | ![1,000 fish](docs/media/2026-12-09/webgl-1000-fish-59fps.webp) |
+
+| 5,000 fish · 43 FPS | 10,000 fish · 22 FPS |
+|---|---|
+| ![5,000 fish](docs/media/2026-12-09/webgl-5000-fish-43fps.webp) | ![10,000 fish](docs/media/2026-12-09/webgl-10000-fish-22fps.webp) |
+
+[Edge GPU status](docs/media/2026-12-09/edge-gpu-status.webp) · [SHA-256](docs/media/2026-12-09/SHA256SUMS.txt)
 <!-- MEDIA-GALLERY-END -->
 
 ## 4. Compatibilidade comprovada e limites

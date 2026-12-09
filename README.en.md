@@ -34,7 +34,25 @@ Vulkan 1.4.358 via Mesa Turnip: automatic instance creation, Adreno enumeration 
 Screenshots taken before R12.2 on 2026-12-09. Values are displayed FPS at capture, not controlled averages. Edge reports hardware-accelerated WebGL, WebGPU and compositing; the exact backend was not captured.
 
 <!-- MEDIA-GALLERY -->
-Gallery and demo video organized for upload; see the [technical report](docs/GPU-VALIDATION.md) for results.
+![Vulkan Cube on Adreno 830 — R12.2](docs/media/2026-12-09/vulkan-cube-adreno830.webp)
+
+**[Demo video — Vulkan Cube (8 s)](docs/media/2026-12-09/vulkan-cube-demo.mp4)** · [MP4 download](https://raw.githubusercontent.com/K9T7/DroidVM/universal/docs/media/2026-12-09/vulkan-cube-demo.mp4)
+
+### Test gallery
+
+| Windows 11 | DxDiag R12.1 |
+|---|---|
+| ![Desktop](docs/media/2026-12-09/windows-desktop.webp) | ![DxDiag](docs/media/2026-12-09/dxdiag-r12.1.webp) |
+
+| 100 fish · 59 FPS | 1,000 fish · 59 FPS |
+|---|---|
+| ![100 fish](docs/media/2026-12-09/webgl-100-fish-59fps.webp) | ![1,000 fish](docs/media/2026-12-09/webgl-1000-fish-59fps.webp) |
+
+| 5,000 fish · 43 FPS | 10,000 fish · 22 FPS |
+|---|---|
+| ![5,000 fish](docs/media/2026-12-09/webgl-5000-fish-43fps.webp) | ![10,000 fish](docs/media/2026-12-09/webgl-10000-fish-22fps.webp) |
+
+[Edge GPU status](docs/media/2026-12-09/edge-gpu-status.webp) · [SHA-256](docs/media/2026-12-09/SHA256SUMS.txt)
 <!-- MEDIA-GALLERY-END -->
 
 ## GPU validation
