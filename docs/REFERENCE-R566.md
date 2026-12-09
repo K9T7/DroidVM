@@ -1,0 +1,27 @@
+# R566 + R13 — referência técnica
+
+Base upstream: [54005d71200d5432f67a0b1fa50c904df27251bc](https://github.com/Droid-VM/DroidVM/commit/54005d71200d5432f67a0b1fa50c904df27251bc) (0.0.6.r566.g54005d71).
+Daemon: 9989d1bb5f541d1637aca491d1901c64af8ce193.
+Prebuilts: fba4acdc0db8fa6a5c649b8e82eb9c31bf5c06fc.
+Source tested: [d0b12cb](https://github.com/K9T7/DroidVM/commit/d0b12cba904d3e20d708e8f028c8dd4159e450ed). CI: [48192759768](https://github.com/K9T7/DroidVM/actions/runs/48192759768).
+
+The build reproduces the reference phone's runtime from the user-supplied archive. The 696-byte wrapper strips only unsupported stylus arguments and changes the original app-private path to cn.classfun.droidvr. No VM admission bypass; daemon/native source unchanged.
+
+| Installed host file | SHA-256 |
+|---|---|
+| crosvm-v3-real | 123a0a757806e0d00db3ad4f461c7cf4b83b89bc40d03519f842a4596f6469db |
+| libvirglrenderer.so | a163484eb04a8448d773a1e00c1e77fe2745e08ffc6f11dc98e4728ce5d156c1 |
+| libgfxstream_backend.so | ed5395e443fb2b3f71f647e80e6f434e93b342b463ce841c9319903affedbf52 |
+| libvncserver.so | eaf7d95c7f4fe0ca8a935192442f332e9313ba51563c5990a063759348eeeb00 |
+
+Original wrapper SHA-256: 2f68a5f9a97a824dc8093934b6150fc837253e4ada6fa1d922d2402d60d91fdd.
+Build input: [reference runtime archive](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime), SHA-256 495d33efafa08970a40ba1ec394a6c02735483bcf86571da991ecebd07b22b9b.
+Host source: [R13 Crosvm](https://github.com/K9T7/crosvm/tree/238e5857629254216295d1bde8d7c6cfaf324eb7).
+Guest source: [R12](https://github.com/K9T7/droidvm-gpu-build/tree/63df36a26dd114ee37f5b210edb3edc2a3e2cd5f).
+Original input archive and manifest hashes are enforced in [prepare-reference-host.py](../scripts/universal/prepare-reference-host.py).
+
+## Validation and limits
+
+CI verified the runtime, archive manifest, wrapper arguments, APK package, APK signature, embedded R12 disk and JVM tests. Device owner confirmed VM boot and internet after creating a new gVisor network. Exact cause of the old NIC refusal remains unknown. Graphics tests on this APK remain pending. The upstream translation lint previously failed on two added Graphics Center strings; do not interpret the passed build as all checks passing.
+
+The previous tag-triggered upstream release workflow produced a separate APK without the reference integration. It is not the tested R566 build. The new publishing workflow promotes only the verified CI artifact. The original tag and build input remain immutable.

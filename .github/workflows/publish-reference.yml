@@ -1,0 +1,59 @@
+name: Publish verified R566 reference APK
+on:
+  push:
+    branches: [universal]
+    paths: ['.github/workflows/publish-reference.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-r566-reference
+  cancel-in-progress: false
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: '48192759768'
+      ARTIFACT_ID: '16233021216'
+      TAG: r566-reference-runtime
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and retrieve the exact tested artifact
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = K9T7/DroidVM
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .head_sha)" = d0b12cba904d3e20d708e8f028c8dd4159e450ed
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > /tmp/verified.zip
+          echo 'f94922480f3e0588dff4c85dd345dfc3ddc4f0ef208dca6cdf1856a6ea09a60c  /tmp/verified.zip' | sha256sum -c -
+          mkdir -p dist
+          unzip -q /tmp/verified.zip -d dist
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          test -f dist/DroidVM-R566-R13-reference.apk
+          python3 scripts/universal/prepare-reference-host.py verify-apk dist/DroidVM-R566-R13-reference.apk
+      - name: Publish without rebuilding or replacing the runtime archive
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null
+          mkdir -p /tmp/published
+          for name in DroidVM-R566-R13-reference.apk SHA256SUMS.txt; do
+            if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[].name' | grep -Fxq "$name"; then
+              gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$name" -D /tmp/published
+              cmp "dist/$name" "/tmp/published/$name"
+            else
+              gh release upload "$TAG" "dist/$name" -R "$GITHUB_REPOSITORY"
+              gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$name" -D /tmp/published
+              cmp "dist/$name" "/tmp/published/$name"
+            fi
+          done
+          (cd /tmp/published && sha256sum -c SHA256SUMS.txt)
+          # Remove only the known incorrect legacy APK, after verifying its replacement.
+          old=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[] | select(.name=="DroidVM-vr566-reference-runtime-debug.apk" and .digest=="sha256:0088a319b7b9ea3723bf69a3c89b5d964cd75c89a89906aaf6298252aa63d010") | .id')
+          if [ -n "$old" ]; then
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$old"
+          fi
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --title 'DroidVM Universal R566 | R13 Reference' --prerelease --notes-file docs/RELEASE-R566.md

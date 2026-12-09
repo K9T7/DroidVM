@@ -1,0 +1,26 @@
+# DroidVM Universal | R566 + R13
+
+Unofficial Android VM manager fork with experimental Windows ARM64 Adreno 830 graphics integration.
+
+[Português (Brasil)](README.md) | [Upstream DroidVM](https://github.com/Droid-VM/DroidVM) | [Credits](docs/CREDITS.md)
+
+## Recommended build
+
+- [Verified R566/R13 APK artifact (ZIP)](https://github.com/K9T7/DroidVM/actions/runs/48192759768/artifacts/16233021216)
+- [Release files](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime): select only `DroidVM-R566-R13-reference.apk` with `SHA256SUMS.txt` once published; the runtime archive is a build input.
+- [Latest R12 Windows guest driver](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197)
+- [ARM64 pixel test](https://github.com/K9T7/droidvm-gpu-build/actions/runs/47952464366/artifacts/16119358718)
+
+Based on official 0.0.6.r566.g54005d71 with the reference device's R13 host binaries and wrapper, and the R12 guest disk. Package `cn.classfun.droidvr`. The owner of a REDMAGIC 10S Pro confirmed VM boot and internet via a newly created gVisor bridge. Full GPU diagnostic results for this APK remain pending. No other devices are validated.
+
+## Quick start
+
+Back up the VM and shut it down. Stop the official daemon before running the fork. Install the R566 APK, complete setup, and create a gVisor bridge using a unique bridge name (e.g. dvbr13), NAT and DHCP. Start the network before attaching it to the VM. If start admission fails, test without a NIC and recreate the network separately. Never attach the same writable boot disk to two live VMs.
+
+An existing R12 guest does not require reinstalling its driver. For a new driver installation, use Settings > Graphics Center to export the R12 auxiliary disk; follow [installation and recovery](docs/INSTALLATION.md).
+
+Android 13+ ARM64, root and supported hardware virtualization required. Windows is not included. Development signing is not compatible with official app updates.
+
+[Technical reference](docs/REFERENCE-R566.md) | [Changelog](CHANGELOG.md) | [Build workflow](.github/workflows/build.yml) | [Issues](https://github.com/K9T7/DroidVM/issues)
+
+Original copyright and licenses preserved. [GPL license](LICENSE.txt), [licensing details](LICENSING.md), [upstream credits](docs/CREDITS.md).

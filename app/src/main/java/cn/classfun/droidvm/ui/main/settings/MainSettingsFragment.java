@@ -248,7 +248,7 @@ public final class MainSettingsFragment extends MainBaseFragment {
         bindOnClick(itemUsbDevices, this::showUsbDevices);
         itemAutoCheckUpdate.setVisibility(GONE);
         bindOnClick(itemCheckUpdate, () -> startActivity(new Intent(ACTION_VIEW,
-            Uri.parse("https://github.com/K9T7/DroidVM/tree/universal"))));
+            Uri.parse("https://github.com/K9T7/DroidVM/tree/universal-official-r566"))));
         bindOnClick(itemPrivacy, this::showPrivacyPolicy);
         bindOnClick(itemApiManager, this::showApiManager);
         bindOnClick(itemHugepageReserve, this::showHugePageReserve);

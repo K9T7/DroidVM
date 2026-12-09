@@ -35,7 +35,7 @@ import java.util.Locale;
 public final class GraphicsCenterActivity extends AppCompatActivity {
     private static final String DISK = "universal/Windows-GPU-R12.qcow2";
     private static final String HASH = "universal/Windows-GPU-R12.sha256";
-    private static final String SOURCE = "https://github.com/K9T7/DroidVM/tree/universal";
+    private static final String SOURCE = "https://github.com/K9T7/DroidVM/tree/universal-official-r566";
     private TextView report, status;
     private Button export, refresh;
     private ActivityResultLauncher<String> createDocument;

@@ -12,7 +12,7 @@
 
 ## License and source
 
-Preserve original copyright notices, licenses, source history and [additional permissions](../ADDITIONAL-PERMISSIONS). See [LICENSE.txt](../LICENSE.txt), [LICENSING.md](../LICENSING.md), [CONTRIBUTING.md](../CONTRIBUTING.md), and the licenses of each dependency. The app is derived from GPL-3.0-or-later DroidVM. Each inherited dependency retains its own license. Use the pinned source revisions and build scripts in [the app source](https://github.com/K9T7/DroidVM/tree/universal) and [the R12 guest source](https://github.com/K9T7/droidvm-gpu-build/tree/stable/r12); see the guest release for source revisions. Windows itself is proprietary and is not distributed by this fork.
+Preserve original copyright notices, licenses, source history and [additional permissions](../ADDITIONAL-PERMISSIONS). See [LICENSE.txt](../LICENSE.txt), [LICENSING.md](../LICENSING.md), [CONTRIBUTING.md](../CONTRIBUTING.md), and the licenses of each dependency. The app is derived from GPL-3.0-or-later DroidVM. Each inherited dependency retains its own license. Use the pinned source revisions and build scripts in [the app source](https://github.com/K9T7/DroidVM/tree/universal) and [the R12 guest source](https://github.com/K9T7/droidvm-gpu-build/tree/63df36a26dd114ee37f5b210edb3edc2a3e2cd5f); see the guest release for source revisions. Windows itself is proprietary and is not distributed by this fork.
 
 We encourage reporting original DroidVM issues to upstream and submitting reproducible fixes upstream rather than presenting existing work as our own. Fork-specific issues belong in this fork. Follow upstream's contribution and DCO requirements for upstream submissions.
 

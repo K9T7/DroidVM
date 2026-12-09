@@ -83,7 +83,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "cn.classfun.droidvu"
+        applicationId = "cn.classfun.droidvr"
         minSdk = 33
         targetSdk = 37
         versionCode = generatedVersionCode
