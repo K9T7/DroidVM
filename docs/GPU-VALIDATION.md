@@ -1,6 +1,6 @@
 # GPU validation — REDMAGIC 10S Pro
 
-Test record dated 2026-12-09 (reference device only). User-reported execution results, not independent laboratory certification. This is a functional validation report, not a performance benchmark.
+Test record dated 2026-12-09 (reference device only). User-reported execution results, not independent laboratory certification. Functional validation and preliminary browser FPS observations; not a standardized performance benchmark.
 
 ## Configuration
 
@@ -34,7 +34,7 @@ LOADER: C:\Windows\System32\vulkan-1.dll
 RESULT: 0
 ```
 
-Earlier direct ICD test on R12.1 reported Adreno (TM) 830 (raytracing disabled), Vulkan 1.4.358, one GPU. R12.2 instance creation now passes using the system loader. Actual rendering, device enumeration on R12.2 and sustained stability require separate evidence; no vkcube result or screenshot has been supplied for publication.
+Earlier direct ICD test on R12.1 reported Adreno (TM) 830 (raytracing disabled), Vulkan 1.4.358, one GPU. R12.2 instance creation now passes using the system loader. A screenshot supplied on 2026-12-09 at 21:35 shows Vulkan Cube rendering and VulkanInfo enumerating GPU0 as Adreno (TM) 830 (raytracing disabled), integrated GPU, vendor 0x5143, device 0x44050000, API 1.4.358, Mesa Turnip 26.3.0-devel (git-1d9ddc7649), conformanceVersion reported 1.4.0.0. This field is not independent certification of this custom package. An approximately eight-second user recording at 21:38 shows the command `vkcube.exe --width 1280 --height 720 --c 10000` and the cube visibly changing orientation. This establishes basic rendering and animation, not completion of 10,000 frames or sustained stability.
 
 ## Direct3D 12 — R12.2
 
@@ -53,9 +53,28 @@ Feature levels 11_0 and 11_1 pass creation; 12_0 and 12_1 fail with DXGI_ERROR_U
 
 Windows opengl32.dll and opencl.dll present, but accelerated OpenGL is not established. Khronos OpenCL Vendors registry key not found; clGetPlatformIDs returned -1001 (CL_PLATFORM_NOT_FOUND_KHR). No OpenCL platform validated. Zink and clvk integration is not part of this validation.
 
-## Performance and media evidence
+## WebGL Aquarium — preliminary 720p measurements
 
-No verified FPS, frame times, CPU/GPU benchmark scores, thermal measurements, screenshots or videos are available for publication at this point. Do not infer performance from the functional checks. Future performance results should include test version, graphics API, adapter, resolution, settings, duration and measured scores. Screenshots and video must show actual execution on the reference device.
+User screenshots from 19:35–19:37 on 2026-12-09, before the R12.2 Vulkan validation; consistent with the R12.1 test session (DxDiag screenshot shows driver 20.15.1.9). Each value is the displayed FPS at capture, not an average over a controlled interval.
+
+| Fish | Canvas | Observed FPS |
+|---:|---|---:|
+| 100 | 1280 × 720 | 59 |
+| 1,000 | 1280 × 720 | 59 |
+| 5,000 | 1280 × 720 | 43 |
+| 10,000 | 1280 × 720 | 22 |
+
+[WebGL Aquarium test](https://webglsamples.org/aquarium/aquarium.html). Edge 158.0.4370.61 reports hardware-accelerated Canvas, Compositing, WebGL, WebGPU, Video Decode and Video Encode, with OpenGL enabled. Rasterization and Skia Graphite are unavailable. The browser status alone does not prove native OpenGL ICD support, hardware video codec execution, or the exact graphics backend; GL_RENDERER was not captured. No CPU scores, average FPS, frame-time distribution, thermals or sustained tests yet.
+
+## Media evidence
+
+<!-- MEDIA-GALLERY -->
+Eight user screenshots and an approximately 8-second Vulkan Cube video have been received and organized; binary media upload to the repository is pending. Screenshots support the observations above.
+<!-- MEDIA-GALLERY-END -->
+
+### Next validation steps
+
+Repeat the Direct3D 11 pixel suite on R12.2, explicitly select the Adreno adapter in Direct3D 12 tests, measure Vulkan frame times and sustained stability, capture Edge renderer and repeat WebGL with fixed settings and duration. OpenGL ICD and OpenCL integration (Zink/clvk) remain future work.
 
 ## Scope
 

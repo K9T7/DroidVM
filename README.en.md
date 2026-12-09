@@ -18,16 +18,35 @@ Unofficial Android VM manager fork with experimental Windows ARM64 Adreno 830 gr
 
 Based on official 0.0.6.r566.g54005d71 with the reference device's R13 host binaries and wrapper, and the original R12 guest disk (superseded by the external R12.1 download). Package `cn.classfun.droidvr`. The owner of a REDMAGIC 10S Pro confirmed VM boot and internet via a newly created gVisor bridge. Partial GPU validation is available; rendering coverage and performance measurements remain incomplete. No other devices are validated.
 
+## Demonstration and performance
+
+**Windows 11 ARM64 on REDMAGIC 10S Pro · Adreno 830 · Gunyah · Crosvm R13**
+
+Vulkan 1.4.358 via Mesa Turnip: automatic instance creation, Adreno enumeration and Vulkan Cube rendering demonstrated on R12.2. The supplied clip shows animation, not completion of 10,000 frames.
+
+| WebGL Aquarium — 720p | Observed FPS |
+|---|---:|
+| 100 fish | 59 |
+| 1,000 fish | 59 |
+| 5,000 fish | 43 |
+| 10,000 fish | 22 |
+
+Screenshots taken before R12.2 on 2026-12-09. Values are displayed FPS at capture, not controlled averages. Edge reports hardware-accelerated WebGL, WebGPU and compositing; the exact backend was not captured.
+
+<!-- MEDIA-GALLERY -->
+Gallery and demo video organized for upload; see the [technical report](docs/GPU-VALIDATION.md) for results.
+<!-- MEDIA-GALLERY-END -->
+
 ## GPU validation
 
 | Test | Result |
 |---|---|
 | Direct3D 11 / Direct2D (R12.1) | Pixel correctness tests passed |
-| Vulkan (R12.2) | Automatic ICD discovery and instance creation passed; rendering evidence pending |
+| Vulkan (R12.2) | Automatic ICD discovery, GPU enumeration and Vulkan Cube rendering demonstrated |
 | Direct3D 12 (R12.2) | Default adapter device creation passed at 11_0 and 11_1; rendering pending |
-| OpenGL / OpenCL (R12.2) | Accelerated OpenGL unverified; no OpenCL platform (-1001) |
+| OpenGL / OpenCL (R12.2) | Native accelerated OpenGL unverified; no OpenCL platform (-1001) |
 
-[Detailed GPU validation, methodology and limitations](docs/GPU-VALIDATION.md). No verified FPS measurements, benchmark scores, screenshots or video have been published yet.
+[Detailed GPU validation, methodology and limitations](docs/GPU-VALIDATION.md). Preliminary FPS observations are recorded above; standardized scores, averages and sustained stability remain pending.
 
 ## Quick start
 

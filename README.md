@@ -1,6 +1,6 @@
 # DroidVM Universal | R566 + R13
 
-> **R12.1 disponível — instalação corrigida e confirmada pelo usuário do REDMAGIC 10S Pro.** Use o [QCOW2 corrigido](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) nas novas instalações. O erro de certificado 0x80070005 foi tratado sem alterar o driver assinado. O APK R566 permanece intacto e ainda contém o instalador antigo no Graphics Center: não o exporte para uma nova instalação. Validação parcial publicada abaixo; a [R12.2 experimental](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry) corrige a descoberta automática do Vulkan.
+> **R12.1 disponível — instalação corrigida e confirmada pelo usuário do REDMAGIC 10S Pro.** Use o [QCOW2 corrigido](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) nas novas instalações. O erro de certificado 0x80070005 foi tratado sem alterar o driver assinado. O APK R566 permanece intacto e ainda contém o instalador antigo no Graphics Center: não o exporte para uma nova instalação. Validação e FPS preliminares publicados abaixo; a [R12.2 experimental](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry) corrige a descoberta automática do Vulkan.
 
 
 **Windows 11 ARM64 no Android — integração experimental de GPU para Adreno 830.**
@@ -31,6 +31,25 @@ O artefato da build acima é o APK testado no REDMAGIC 10S Pro. Na release, use 
 | Diagnóstico ARM64 | [A830-GPU-Test.exe (ARM64)](https://github.com/K9T7/droidvm-gpu-build/releases/download/a830-gpu-test-v1/A830-GPU-Test.exe) |
 | Compilação R566 | [Logs da build aprovada](https://github.com/K9T7/DroidVM/actions/runs/48192759768) |
 
+## Demonstração e desempenho
+
+**Windows 11 ARM64 no REDMAGIC 10S Pro · Adreno 830 · Gunyah · Crosvm R13**
+
+Vulkan 1.4.358 via Mesa Turnip: inicialização, enumeração da Adreno 830 e renderização do Vulkan Cube demonstradas na R12.2. O vídeo fornecido mostra o cubo em movimento; não comprova conclusão dos 10.000 quadros.
+
+| WebGL Aquarium — 720p | FPS observado |
+|---|---:|
+| 100 peixes | 59 |
+| 1.000 peixes | 59 |
+| 5.000 peixes | 43 |
+| 10.000 peixes | 22 |
+
+Capturas da sessão anterior à R12.2, em 09/12/2026. Valores exibidos no instante da captura, não médias de benchmark. Edge reporta aceleração de WebGL, WebGPU e composição; o backend específico não foi identificado.
+
+<!-- MEDIA-GALLERY -->
+Galeria e vídeo demonstrativo organizados para upload; consulte o [relatório técnico](docs/GPU-VALIDATION.md) para os resultados.
+<!-- MEDIA-GALLERY-END -->
+
 ## Validação no aparelho
 
 | Teste | Situação |
@@ -39,12 +58,12 @@ O artefato da build acima é o APK testado no REDMAGIC 10S Pro. Na release, use 
 | Rede gVisor e internet dentro da VM | Confirmadas pelo usuário |
 | Instalação R12.1 | Sucesso relatado no aparelho de referência |
 | Direct3D 11 / Direct2D (R12.1) | Testes de pixels aprovados |
-| Vulkan (R12.2) | Inicialização automática aprovada; renderização ainda sem evidência publicada |
+| Vulkan (R12.2) | Inicialização, enumeração e Vulkan Cube demonstrados |
 | Direct3D 12 (R12.2) | Criação do dispositivo em 11_0 e 11_1 aprovada; renderização pendente |
-| OpenGL / OpenCL (R12.2) | Aceleração OpenGL não validada; OpenCL sem plataforma (-1001) |
+| OpenGL / OpenCL (R12.2) | OpenGL nativo não validado; OpenCL sem plataforma (-1001) |
 | Outros aparelhos e GPUs | Não validados |
 
-[Resultados detalhados, metodologia e limitações dos testes](docs/GPU-VALIDATION.md). Ainda não há medições verificadas de FPS ou pontuações de benchmark, nem capturas ou vídeos publicados.
+[Resultados detalhados, metodologia e limitações dos testes](docs/GPU-VALIDATION.md). FPS preliminares registrados acima; estabilidade, médias e benchmarks padronizados ainda pendentes.
 
 ## Instalação rápida
 
