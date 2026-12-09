@@ -9,7 +9,7 @@
 
 ## Download
 
-Use o [APK verificado da build 48192759768](https://github.com/K9T7/DroidVM/actions/runs/48192759768/artifacts/16233021216) ou o arquivo `DroidVM-R566-R13-reference.apk` com `SHA256SUMS.txt` na [release R566](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime), quando publicado.
+Use o [APK verificado da build 48192759768](https://github.com/K9T7/DroidVM/actions/runs/48192759768/artifacts/16233021216) ou o arquivo `DroidVM-R566-R13-reference.apk` com `SHA256SUMS.txt` na [release R566](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime), ou [baixe o APK diretamente](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/DroidVM-R566-R13-reference.apk).
 
 Termux:
 
@@ -28,13 +28,38 @@ sha256sum -c SHA256SUMS.txt
 
 ## Windows R12
 
-Se já instalado, mantenha o driver existente. Para instalar em um novo guest ARM64:
+Se o driver R12 já está instalado, mantenha-o. Para uma nova instalação, faça backup da VM desligada, desative temporariamente VirtIO GPU e use SimpleFB para ter uma tela funcional durante a instalação.
 
-1. Exporte o disco auxiliar no Graphics Center ou baixe o [instalador e hashes da release R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197).
-2. Com a VM desligada, anexe o disco auxiliar sem substituir o disco de boot. Temporariamente use SimpleFB e desative VirtIO GPU para instalação.
-3. Execute DroidVM-GPU-Setup.exe como administrador. O driver é test-signed, não WHQL. A instalação pode requerer TESTSIGNING.
-4. Desligue o guest, reative VirtIO GPU e o backend compatível de contexto nativo DRM/KGSL.
-5. Teste com dxdiag e [A830-GPU-Test](https://github.com/K9T7/droidvm-gpu-build/actions/runs/47952464366/artifacts/16119358718). Um resultado WARP/software não valida renderização de hardware.
+### Método A — Windows com internet
+
+1. Inicie a VM Windows ARM64 e abra Edge ou outro navegador **dentro do Windows**, não no Android.
+2. Baixe [DroidVM-GPU-Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/wingpu-a830-48029114197/DroidVM-GPU-Setup.exe) para Downloads. Consulte também os [hashes da release R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197).
+3. No Explorador de Arquivos, abra Downloads, clique com o botão direito no instalador e selecione Executar como administrador.
+
+### Método B — sem internet no Windows (disco auxiliar incluído no APK)
+
+1. No Android, com a VM desligada, abra **Settings > Graphics Center > Export Windows GPU R12 disk**.
+2. Salve `Windows-GPU-R12.qcow2` na pasta Download ou outra pasta acessível. O app verifica o disco antes de exportar. A imagem contém o instalador da release R12 indicada acima.
+3. Importe o arquivo no gerenciador **Disks**. Nas configurações de armazenamento da VM, adicione-o como disco secundário, mantendo o disco de boot do Windows intacto.
+4. Inicie o Windows. Abra o Explorador de Arquivos > Este Computador > **WINGPU_R12**. Clique com o botão direito em `DroidVM-GPU-Setup.exe` e escolha Executar como administrador.
+5. Alternativamente, abra PowerShell no Windows e execute:
+
+```powershell
+$v = Get-Volume -FileSystemLabel WINGPU_R12 -ErrorAction Stop
+if (-not $v.DriveLetter) { throw "O disco auxiliar precisa de uma letra de unidade." }
+$exe = "$($v.DriveLetter):\DroidVM-GPU-Setup.exe"
+Start-Process -FilePath $exe -Verb RunAs -Wait
+```
+
+Se o volume não aparecer, verifique se o QCOW2 foi anexado e reconhecido no Gerenciamento de Disco. Não inicialize, formate ou modifique o disco de boot.
+
+### Depois de instalar (ambos os métodos)
+
+- O driver é test-signed, não WHQL. A instalação pode requerer TESTSIGNING e reinicialização do guest; siga as instruções do instalador.
+- Desligue o Windows completamente. Reative VirtIO GPU e o backend compatível Native Context DRM/KGSL. Inicie novamente.
+- Verifique com dxdiag e [A830-GPU-Test](https://github.com/K9T7/droidvm-gpu-build/actions/runs/47952464366/artifacts/16119358718). Um resultado WARP/software não valida renderização de hardware.
+
+O EXE isolado baixado no Android não pode ser executado no Android. Se preferir, use uma pasta compartilhada já funcional para copiá-lo ao guest; o método B evita depender dessa configuração.
 
 ## Recuperação
 
