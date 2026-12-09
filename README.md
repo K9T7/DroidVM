@@ -1,5 +1,8 @@
 # DroidVM Universal | R566 + R13
 
+> **Aviso de instalação R12:** em uma instalação limpa, o Setup.exe original pode parar com `Import-Certificate: 0x80070005` antes de registrar o driver. Não use o instalador antigo (inclusive o QCOW2 integrado ao APK) para uma nova instalação. A correção R12.1 está em [compilação e validação](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48379459210); quando a publicação for concluída, use os arquivos da [release R12.1](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1). O APK R566 não precisa ser reinstalado. Instalação ARM64 e GPU ainda precisam de teste no aparelho.
+
+
 **Windows 11 ARM64 no Android — integração experimental de GPU para Adreno 830.**
 
 [English](README.en.md) · [Projeto original](https://github.com/Droid-VM/DroidVM) · [Créditos](docs/CREDITS.md)
@@ -22,9 +25,9 @@ O artefato da build acima é o APK testado no REDMAGIC 10S Pro. Na release, use 
 
 | Downloads complementares | Link |
 |---|---|
-| **Disco auxiliar R12 (recomendado, offline)** | [Windows-GPU-R12.qcow2](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.qcow2) · [SHA-256](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.sha256) |
-| Instalador de GPU R12 mais recente | [DroidVM-GPU-Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/wingpu-a830-48029114197/DroidVM-GPU-Setup.exe) |
-| Driver R12: arquivos, desinstalador e hashes | [Release R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/wingpu-a830-48029114197) |
+| **Disco auxiliar R12 (recomendado, offline)** | [Windows-GPU-R12.qcow2](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) · [SHA-256](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) |
+| Instalador de GPU R12 mais recente | [DroidVM-GPU-Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) |
+| Driver R12: arquivos, desinstalador e hashes | [Release R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) |
 | Diagnóstico ARM64 | [A830-GPU-Test (ZIP)](https://github.com/K9T7/droidvm-gpu-build/actions/runs/47952464366/artifacts/16119358718) |
 | Compilação R566 | [Logs da build aprovada](https://github.com/K9T7/DroidVM/actions/runs/48192759768) |
 
@@ -44,15 +47,15 @@ O artefato da build acima é o APK testado no REDMAGIC 10S Pro. Na release, use 
 3. Em **Networks**, crie uma rede **gVisor bridge**, com nome exclusivo (ex.: `dvbr13`), NAT e DHCP. Inicie a rede antes de anexá-la à VM.
 4. Importe ou configure o Windows ARM64 com os discos corretos. Não use o mesmo disco gravável em duas VMs simultaneamente.
 5. Se a VM apresentar `VM start was not admitted; reload state before retrying`, remova temporariamente a interface de rede e teste. Se funcionar, recrie a bridge gVisor com nome exclusivo.
-6. Se o Windows já usa R12, não reinstale o driver sem necessidade. Caso contrário, use **Settings > Graphics Center** para exportar o QCOW2 auxiliar do R12. Leia o [guia de instalação](docs/INSTALLATION.md).
+6. Se o Windows já usa R12, não reinstale o driver sem necessidade. Caso contrário, use o QCOW2 R12.1 corrigido quando publicado. Leia o [guia de instalação](docs/INSTALLATION.md).
 
 Requer Android ARM64 13+ com root, virtualização de hardware e kernel compatíveis. A aceleração Adreno 830 é experimental. APK assinado para desenvolvimento: não substitui o aplicativo oficial nem garante atualização sobre outra assinatura.
 
 ## Como executar o instalador dentro do Windows
 
-O Setup.exe é um aplicativo Windows, não Android. Se a VM já tem internet, abra o navegador **dentro do Windows ARM64** e baixe o [instalador R12](https://github.com/K9T7/droidvm-gpu-build/releases/download/wingpu-a830-48029114197/DroidVM-GPU-Setup.exe) na pasta Downloads. Clique com o botão direito e escolha **Executar como administrador**.
+O Setup.exe é um aplicativo Windows, não Android. Se a VM já tem internet, abra o navegador **dentro do Windows ARM64** e baixe o [instalador R12](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) na pasta Downloads. Clique com o botão direito e escolha **Executar como administrador**.
 
-Sem internet, ou se o EXE foi baixado no Android: o APK R566 já inclui o mesmo instalador R12 em um disco auxiliar. Baixe o [Windows-GPU-R12.qcow2](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R12.qcow2) diretamente no Android, ou abra **Settings > Graphics Center > Export Windows GPU R12 disk** para exportar o mesmo disco integrado. Importe o arquivo em **Disks**. Com a VM desligada, anexe-o como disco secundário (não substitua o disco Windows). Para uma nova instalação do driver, use temporariamente SimpleFB e desative VirtIO GPU. Inicie o Windows, abra Este Computador > WINGPU_R12 e execute o instalador como administrador. Depois desligue o Windows, reative VirtIO GPU e o backend compatível Native Context DRM/KGSL.
+Sem internet, ou se o EXE foi baixado no Android: o APK R566 já inclui o mesmo instalador R12 em um disco auxiliar. Baixe o [Windows-GPU-R12.qcow2](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) diretamente no Android, (hotfix R12.1, quando publicado). Importe o arquivo em **Disks**. Com a VM desligada, anexe-o como disco secundário (não substitua o disco Windows). Para uma nova instalação do driver, use temporariamente SimpleFB e desative VirtIO GPU. Inicie o Windows, abra Este Computador > WINGPU_R12 e execute o instalador como administrador. Depois desligue o Windows, reative VirtIO GPU e o backend compatível Native Context DRM/KGSL.
 
 [Passo a passo e comando PowerShell](docs/INSTALLATION.md#windows-r12).
 

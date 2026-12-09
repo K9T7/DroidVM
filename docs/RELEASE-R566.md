@@ -1,5 +1,8 @@
 # R566 Reference — R13 host + R12 guest
 
+> **R12 installation warning:** the original Setup.exe can stop with Import-Certificate E_ACCESSDENIED before staging the driver on a clean guest. Do not use the old installer (including the APK's bundled QCOW2) for new installations. The R12.1 hotfix is [building and being checked](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48379459210); use the [R12.1 release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1) once published. No APK reinstall needed. Actual ARM64 installation and GPU rendering remain unverified.
+
+
 Download **DroidVM-R566-R13-reference.apk** and verify it with **SHA256SUMS.txt**. It is the exact artifact from [CI run 48192759768](https://github.com/K9T7/DroidVM/actions/runs/48192759768), not a rebuild.
 
 - Reference REDMAGIC 10S Pro: VM start and internet via gVisor confirmed by the owner.
