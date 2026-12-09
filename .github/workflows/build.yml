@@ -1,13 +1,5 @@
 name: Official R566 + reference R13
 on:
-  push:
-    branches: [universal-official-r566]
-    paths-ignore:
-      - '.github/workflows/publish-universal-v01.yml'
-      - '.github/workflows/publish-universal-v02.yml'
-      - 'README*.md'
-      - 'CHANGELOG.md'
-      - 'docs/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,11 +42,13 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y qemu-utils dosfstools mtools
           bash scripts/universal/prepare-r12.sh
-      - name: Integrate pinned R13 host into first-run setup
+      - name: Integrate exact reference device runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          curl -fL --retry 4 'https://github.com/K9T7/droidvm-meta-repo/releases/download/r13-apk-host/R13-APK-host-arm64.tar.gz' -o /tmp/r13-host.tar.gz
-          python3 scripts/universal/prepare-reference-host.py prepare /tmp/r13-host.tar.gz
+          gh release download r566-reference-runtime -R "$GITHUB_REPOSITORY" -p DroidVM-R566-runtime.tar.gz -D /tmp
+          python3 scripts/universal/prepare-reference-host.py prepare /tmp/DroidVM-R566-runtime.tar.gz
       - name: Build installable development APK
         run: |
           chmod +x gradlew

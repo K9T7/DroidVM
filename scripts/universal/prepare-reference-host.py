@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "app/src/main/assets"
 ARC = "prebuilt-arm64-v8a.tar.xz"
 MAN = "prebuilt-arm64-v8a.json"
-BUNDLE = "e6dca02ec7a461dc327159ff04ea883e310c5d8bf1037d9cdc598ba39693ce32"
 BASE_ARC = "597eb792bc43f2e4f6cbfe280ec465aaa6a2f3bc0b85f948e075b17d7f4d6f21"
 BASE_MAN = "a8fa37eefd0932eb113aacc8e305237dc90e0087ff7d36e04607a1c56fa19271"
 WRAPPER_SHA = "2f68a5f9a97a824dc8093934b6150fc837253e4ada6fa1d922d2402d60d91fdd"
@@ -104,24 +103,19 @@ def test_wrapper():
 
 def prepare(bundle_path):
     test_wrapper()
-    bundle = bundle_path.read_bytes()
-    assert sha(bundle) == BUNDLE
     payload = {}
-    with tarfile.open(fileobj=io.BytesIO(bundle), mode="r:gz") as tar:
+    with tarfile.open(bundle_path, mode="r:gz") as tar:
         for m in tar:
-            if m.isdir():
-                continue
             name = canonical(m.name)
-            assert m.isfile() and "/" not in name and name not in payload
+            assert m.isfile() and name in REFERENCE and name not in payload, m.name
+            assert 0 < m.size <= 128 * 1024 * 1024, m.name
             payload[name] = tar.extractfile(m).read()
-    for line in payload["SHA256SUMS.txt"].decode().splitlines():
-        digest, name = line.split(maxsplit=1)
-        assert sha(payload[name.strip().lstrip("*")]) == digest
-    replacements = {REAL: payload["crosvm"], WRAPPER: wrapper()}
-    for p in REFERENCE:
-        if p != REAL:
-            replacements[p] = payload[PurePosixPath(p).name]
-    assert {p: sha(data) for p, data in replacements.items()} == expected(), "Reference phone runtime mismatch"
+    assert set(payload) == set(REFERENCE), "Missing reference runtime components"
+    for name, digest in REFERENCE.items():
+        actual = sha(payload[name])
+        assert actual == digest, f"{name}: expected {digest}, got {actual}"
+    replacements = dict(payload, **{WRAPPER: wrapper()})
+    assert {p: sha(data) for p, data in replacements.items()} == expected()
     archive = ASSETS / "prebuilts" / ARC
     manifest_path = ASSETS / "prebuilts" / MAN
     assert sha(archive.read_bytes()) == BASE_ARC, "Base archive differs from uploaded official APK"
