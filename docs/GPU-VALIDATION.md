@@ -1,8 +1,22 @@
 # GPU validation — REDMAGIC 10S Pro
 
-Test record dated 2026-12-09 (reference device only). User-reported execution results, not independent laboratory certification. Functional validation and preliminary browser FPS observations; not a standardized performance benchmark.
+Test records dated 2026-12-09 and 2026-12-11 (reference device only). User-reported execution results, not independent laboratory certification. Functional validation and preliminary browser FPS observations; not a standardized performance benchmark.
 
-## Configuration
+## Latest milestone — R13 Unified (2026-12-11)
+
+Driver 20.15.3.0, Qualcomm Adreno 830 (DroidVM, unofficial build), Status OK. Unified installation and boot confirmed on the reference device. Native ARM64 probes used the active DriverStore package, not the isolated test disk. [Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r13-unified-native-candidate) · [Exact source](https://github.com/K9T7/droidvm-gpu-build/tree/50c0c1a98937b3b7277038cc73a3a118656b00d1) · [CI](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48685383341) · [Detailed log excerpts](https://github.com/K9T7/droidvm-gpu-build/blob/gpu-3d-build/docs/VALIDATION-R13.md).
+
+| Probe | Result | Evidence |
+|---|---|---|
+| OpenCL | PASS | Automatic system loader discovery, Adreno 830, 256/256 correct results, SYSTEM_OPENCL_REGISTERED_PASS |
+| Desktop OpenGL | PASS | System32 OpenGL32.dll, WGL, Zink/Turnip, RGBA 255,0,0,255, GL_ERROR=0, SYSTEM_OPENGL_WGL_PASS |
+| GLES1 | PASS | ES-CM 1.1, fixed-function triangle, readback, swap |
+| GLES2 | PASS | Shader compile/link, triangle, readback, swap; ES 3.2 reported |
+| EGL | PASS in GLES probes | EGL 1.4, EGL_SUCCESS 0x3000 |
+
+All four probe logs reported EXIT_CODE=0. Vulkan PnP manifest discovered and Adreno 830 selected during these tests; standalone Vulkan/D3D retests on R13 pending. Original R12.2 graphics core and manifest preserved; new INF/catalog and native Zink/clvk runtimes. Not WHQL; no full conformance or x64/x86 application claim.
+
+## Configuration (historical R12.1/R12.2)
 
 - Android host: REDMAGIC 10S Pro, Adreno 830; R566 reference APK, R13 Crosvm host.
 - Guest: Windows 11 Pro ARM64, build 26300, approximately 8 GB guest RAM (R12.2 DxDiag).
@@ -21,11 +35,11 @@ Native ARM64 [A830-GPU-Test.exe](https://github.com/K9T7/droidvm-gpu-build/relea
 | SHARED_OPEN | PASS | 1c9a7324d5942325 |
 | SHARED_RETURN | PASS | 2dc799b13582a325 |
 
-WARP comparison also passed clear, draw and blend; hardware results were reported separately. These are correctness checks, not frame rate measurements. Retest on R12.2 pending.
+WARP comparison also passed clear, draw and blend; hardware results were reported separately. These are correctness checks, not frame rate measurements. Retest on R13 pending.
 
 ## Vulkan — R12.2
 
-[Current recommended experimental driver](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry); binary driver unchanged from R12.1, manifest path corrected and package re-signed for testing. The Windows system loader (1.3.301) discovered the ICD via PnP without explicit driver overrides.
+[Historical R12.2 experimental driver](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry); binary driver unchanged from R12.1, manifest path corrected and package re-signed for testing. The Windows system loader (1.3.301) discovered the ICD via PnP without explicit driver overrides.
 
 ```text
 Found ICD manifest file ...\freedreno_icd.aarch64.json, version 1.0.1
@@ -51,7 +65,7 @@ Feature levels 11_0 and 11_1 pass creation; 12_0 and 12_1 fail with DXGI_ERROR_U
 
 ## OpenGL / OpenCL — R12.2
 
-Windows opengl32.dll and opencl.dll present, but accelerated OpenGL is not established. Khronos OpenCL Vendors registry key not found; clGetPlatformIDs returned -1001 (CL_PLATFORM_NOT_FOUND_KHR). No OpenCL platform validated. Zink and clvk integration is not part of this validation.
+Windows opengl32.dll and opencl.dll present, but accelerated OpenGL is not established. Khronos OpenCL Vendors registry key not found; clGetPlatformIDs returned -1001 (CL_PLATFORM_NOT_FOUND_KHR). No OpenCL platform validated. Historical R12.2 result; R13 integration passes the native probes above.
 
 ## WebGL Aquarium — preliminary 720p measurements
 
@@ -106,8 +120,8 @@ User screenshots from 19:35–19:37 on 2026-12-09, before the R12.2 Vulkan valid
 
 ### Next validation steps
 
-Repeat the Direct3D 11 pixel suite on R12.2, explicitly select the Adreno adapter in Direct3D 12 tests, measure Vulkan frame times and sustained stability, capture Edge renderer and repeat WebGL with fixed settings and duration. OpenGL ICD and OpenCL integration (Zink/clvk) remain future work.
+Repeat standalone Vulkan and D3D11 tests on R13; explicitly select the Adreno adapter for D3D12 rendering tests, measure desktop GL maximum version, test x64/x86 applications, rollback, sustained frame times and thermals, and repeat WebGL with controlled settings.
 
 ## Scope
 
-The R566 APK and original runtime archive are unchanged. R12.2 is the recommended external package on the reference device; R12.1 is retained for rollback. No new driver features are claimed by this report. Personal identifiers from the original DxDiag are omitted.
+The R566 APK and original runtime archive are unchanged. R13 Unified is the recommended experimental external package; R12.2 and R12.1 are retained for recovery. Functional probe results are not certification. Personal identifiers from the original DxDiag are omitted.

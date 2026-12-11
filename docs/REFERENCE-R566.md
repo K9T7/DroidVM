@@ -30,6 +30,10 @@ The previous tag-triggered upstream release workflow produced a separate APK wit
 
 The unchanged APK embeds the original R12 installer. R12.1 previously supplied the external corrected [QCOW2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r12-installer-fix1/Windows-GPU-R12.qcow2) for new installs. Source cf1af2e1edb546de561774aa2f457e3e96c65792; CI run 48379459210; signed driver bytes unchanged. Reference owner reported successful corrected installation; Direct3D 11/Direct2D pixel tests subsequently passed.
 
-## Current R12.2 external package
+## Historical R12.2 external package (recovery)
 
 [Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry) · [source](https://github.com/K9T7/droidvm-gpu-build/tree/0f60a61b618044b35a3d039a0164473dcc0d0385) · [CI](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48405469961). R12.2 preserves SYS/DLL bytes, fixes ICD path, updates INF and regenerates test-signed catalog. Version 20.15.2.0, installation and Vulkan rendering demonstrated. External disk SHA-256 0cd62be8d33d9cf3a918113dacd45fbc3bea15bae99e87d7927ccea1ab396552. The original APK and runtime build input remain unchanged.
+
+## Current R13 Unified external package (2026-12-11)
+
+[Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r13-unified-native-candidate) · [Exact source](https://github.com/K9T7/droidvm-gpu-build/tree/50c0c1a98937b3b7277038cc73a3a118656b00d1) · [CI](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48685383341). Driver 20.15.3.0, original SYS/D3D/Vulkan bytes and corrected manifest preserved; new INF and test-signed catalog, native Zink/EGL/GLES/clvk. Installation and all four native API probes passed. [Evidence](https://github.com/K9T7/droidvm-gpu-build/blob/gpu-3d-build/docs/VALIDATION-R13.md). QCOW2 SHA-256 `3343ea663507e209944be0faab36af48a186720ed2a4eceaf30d8da9a314df3f`; setup SHA-256 `37dee6055ece2f2d3fa231277890965437549763f4392f084b94589d21dfd0cb`. APK, embedded R12 and runtime archive unchanged. Host R13 and Windows driver R13 are distinct version series. R12.2 recovery retained. x64/x86 application graphics, other devices and sustained performance unverified.

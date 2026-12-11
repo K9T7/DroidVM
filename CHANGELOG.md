@@ -1,6 +1,16 @@
 # Changelog
 
-## 2026-12-09 — R12.2 external driver (recommended on reference device)
+## 2026-12-11 — R13 Unified Windows driver (recommended reference-device package)
+
+- Unified installer 20.15.3.0 installed and booted on REDMAGIC 10S Pro.
+- System OpenCL 256/256; desktop WGL, GLES1.1 and GLES2 pixel readback/presentation passed. ES 3.2 reported.
+- Preserved R12.2 graphics core, new INF/test-signed catalog. No separate OpenCL install required.
+- Updated downloads, guides, test records and release notes. APK R566 unchanged; R12.2 retained for recovery.
+- x64/x86 graphics, full conformance, D3D12 rendering and sustained stability pending.
+
+[Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r13-unified-native-candidate) | [Evidence](https://github.com/K9T7/droidvm-gpu-build/blob/gpu-3d-build/docs/VALIDATION-R13.md) | [Build](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48685383341)
+
+## 2026-12-09 — R12.2 external driver (historical / recovery)
 
 - Corrected Windows-relative Vulkan ICD manifest; driver version 20.15.2.0; SYS/DLL unchanged, catalog regenerated/test-signed.
 - Installation, automatic Vulkan discovery, Adreno enumeration and Vulkan Cube rendering demonstrated on REDMAGIC 10S Pro.
