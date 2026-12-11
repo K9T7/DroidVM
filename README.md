@@ -49,9 +49,9 @@ Já tem internet dentro do Windows? Use o [Setup.exe](https://github.com/K9T7/dr
 | Direct3D 12 | ⚠️ R12.2: criação em FL 11_0/11_1; renderização pendente |
 | Jogos, desempenho prolongado e outras GPUs | Em investigação |
 
-A R15.3 passou nos **15 de 15 testes** com código de saída zero, sobre o driver idêntico da R15.1 instalado em VM limpa. Driver assinado para teste (não WHQL); instalação do EXE R15.3 em VM nova, rollback e conformidade completa ainda pendentes. As versões anteriores estão superadas para uso normal, preservadas para histórico e reprodução.
+A R15.3 passou nos **15 de 15 testes** com código de saída zero, em duas VMs distintas no mesmo aparelho: primeiro sobre o driver idêntico da R15.1 e depois após instalação limpa da R15.3. Driver assinado para teste (não WHQL); rollback, estabilidade prolongada e conformidade completa ainda pendentes. As versões anteriores estão superadas para uso normal, preservadas para histórico e reprodução.
 
-[Relatório técnico e desempenho](docs/GPU-VALIDATION.md) · [Validação R15.3](https://github.com/K9T7/droidvm-gpu-build/blob/184e0c3ef6d6327d57a7b82df17b6123aea21026/docs/VALIDATION-R15.3.md)
+[Relatório técnico e desempenho](docs/GPU-VALIDATION.md) · [Validação R15.3](https://github.com/K9T7/droidvm-gpu-build/blob/e9c7ff44e96f1df8cd005ae6750a4aa8e45bc7c1/docs/VALIDATION-R15.3.md)
 
 ## Documentação e desenvolvimento
 

@@ -13,10 +13,10 @@
 
 ## Testar
 
-Com VirtIO GPU ativa, abra a pasta probes do instalador (Program Files\DroidVM-GPU-R151\probes) ou do ZIP, execute **Test-GPU.cmd** sem administrador. PowerShell nativo 5.1 ou 7. Esperado: 15 resultados PASS, EXIT_CODE=0. Log em %TEMP%\DroidVM-R153.txt. [Evidência](https://github.com/K9T7/droidvm-gpu-build/blob/184e0c3ef6d6327d57a7b82df17b6123aea21026/docs/VALIDATION-R15.3.md).
+Com VirtIO GPU ativa, abra a pasta probes do instalador (Program Files\DroidVM-GPU-R151\probes) ou do ZIP, execute **Test-GPU.cmd** sem administrador. PowerShell nativo 5.1 ou 7. Esperado: 15 resultados PASS, EXIT_CODE=0. Log em %TEMP%\DroidVM-R153.txt. [Evidência](https://github.com/K9T7/droidvm-gpu-build/blob/e9c7ff44e96f1df8cd005ae6750a4aa8e45bc7c1/docs/VALIDATION-R15.3.md).
 
 ## Recuperação e limites
 
-Se falhar, volte a SimpleFB, consulte C:\ProgramData\DroidVM-GPU\install.log e restaure o backup. Desinstalação apenas em SimpleFB; rollback ainda não testado. Se a VM não iniciar após alteração de rede, retire a NIC temporariamente e recrie a bridge. Driver assinado para teste, não WHQL; jogos, D3D atual, conformidade completa e estabilidade prolongada pendentes. R15.1 foi instalada numa VM limpa; R15.3 foi validada com os diagnósticos sobre os mesmos binários. O próprio EXE R15.3 ainda requer teste de instalação limpa.
+Se falhar, volte a SimpleFB, consulte C:\ProgramData\DroidVM-GPU\install.log e restaure o backup. Desinstalação apenas em SimpleFB; rollback ainda não testado. Se a VM não iniciar após alteração de rede, retire a NIC temporariamente e recrie a bridge. Driver assinado para teste, não WHQL; jogos, D3D atual, conformidade completa e estabilidade prolongada pendentes. R15.1 com diagnósticos R15.3 e a instalação limpa da própria R15.3 passaram nos 15 testes em VMs distintas no mesmo aparelho.
 
 [Hashes GPU](https://github.com/K9T7/droidvm-gpu-build/releases/download/r15.3-unified-validation/SHA256SUMS.txt) · [Hashes APK](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/SHA256SUMS.txt) · [English](INSTALLATION.en.md) · [Validação](GPU-VALIDATION.md).

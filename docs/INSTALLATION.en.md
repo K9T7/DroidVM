@@ -13,10 +13,10 @@
 
 ## Validate
 
-With VirtIO GPU active, open the installed probes folder (Program Files\DroidVM-GPU-R151\probes) or extracted ZIP and run **Test-GPU.cmd** non-elevated. Native Windows PowerShell 5.1 or 7. Expect 15 PASS results and EXIT_CODE=0. Log at %TEMP%\DroidVM-R153.txt. [Evidence](https://github.com/K9T7/droidvm-gpu-build/blob/184e0c3ef6d6327d57a7b82df17b6123aea21026/docs/VALIDATION-R15.3.md).
+With VirtIO GPU active, open the installed probes folder (Program Files\DroidVM-GPU-R151\probes) or extracted ZIP and run **Test-GPU.cmd** non-elevated. Native Windows PowerShell 5.1 or 7. Expect 15 PASS results and EXIT_CODE=0. Log at %TEMP%\DroidVM-R153.txt. [Evidence](https://github.com/K9T7/droidvm-gpu-build/blob/e9c7ff44e96f1df8cd005ae6750a4aa8e45bc7c1/docs/VALIDATION-R15.3.md).
 
 ## Recovery and limits
 
-On failure, return to SimpleFB, inspect C:\ProgramData\DroidVM-GPU\install.log and restore backup if needed. Uninstall only in SimpleFB; rollback untested. If admission fails after network changes, remove the NIC temporarily and recreate the bridge. Test-signed, not WHQL; games, current D3D, full conformance and prolonged stability pending. R15.1 was installed in a clean VM; R15.3 probes validated its identical driver. Fresh installation of the R15.3 EXE still needs verification.
+On failure, return to SimpleFB, inspect C:\ProgramData\DroidVM-GPU\install.log and restore backup if needed. Uninstall only in SimpleFB; rollback untested. If admission fails after network changes, remove the NIC temporarily and recreate the bridge. Test-signed, not WHQL; games, current D3D, full conformance and prolonged stability pending. R15.1 with updated diagnostics and a separate fresh R15.3 installation both passed all 15 tests on the same reference device.
 
 [GPU checksums](https://github.com/K9T7/droidvm-gpu-build/releases/download/r15.3-unified-validation/SHA256SUMS.txt) · [APK checksums](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/SHA256SUMS.txt) · [Português](INSTALLATION.md) · [Validation](GPU-VALIDATION.md).

@@ -2,7 +2,7 @@
 
 - R566 APK/host unchanged; external GPU R15.3 is the sole recommended package for the tested device.
 - 15/15 functional workloads passed on ARM64, x64 and x86; corrected diagnostic process capture on Windows PowerShell 5.1.
-- Older GPU packages superseded, retained for reproducible builds and recovery. Fresh R15.3 EXE install and rollback pending.
+- Older GPU packages superseded, retained for reproducible builds and recovery. Fresh R15.3 installation subsequently passed 15/15 on a separate VM on the same device. Rollback pending.
 
 # Changelog
 

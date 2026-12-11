@@ -4,7 +4,7 @@ Test records dated 2026-12-09 and 2026-12-11 (reference device only). User-repor
 
 ## Latest milestone — R15.3 Unified (2026-12-11)
 
-Driver 20.15.5.0, all 15 workloads PASS EXIT_CODE=0 on reference device. R15.1 clean VM installation followed by R15.3 diagnostics on identical signed driver. Vulkan and OpenCL system loader identity, GPU work and readback 256/256 each architecture; system WGL hardware Zink/Turnip RGBA readback; private installed EGL/GLES1/2 draw and swap. ES 3.2 reported, not conformance. [Full evidence](https://github.com/K9T7/droidvm-gpu-build/blob/184e0c3ef6d6327d57a7b82df17b6123aea21026/docs/VALIDATION-R15.3.md) · [Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r15.3-unified-validation). Fresh R15.3 installer, rollback, sustained stability and current D3D pending.
+Driver 20.15.5.0, all 15 workloads PASS EXIT_CODE=0 on reference device. R15.1 clean VM installation followed by R15.3 diagnostics on identical signed driver. Vulkan and OpenCL system loader identity, GPU work and readback 256/256 each architecture; system WGL hardware Zink/Turnip RGBA readback; private installed EGL/GLES1/2 draw and swap. ES 3.2 reported, not conformance. [Full evidence](https://github.com/K9T7/droidvm-gpu-build/blob/e9c7ff44e96f1df8cd005ae6750a4aa8e45bc7c1/docs/VALIDATION-R15.3.md) · [Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r15.3-unified-validation). A second clean R15.3 installation on a separate VM passed all 15 tests on 2026-12-11. Rollback, sustained stability and current D3D pending.
 
 | API | ARM64 | x64 | x86 |
 |---|---|---|---|
