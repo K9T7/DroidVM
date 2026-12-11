@@ -1,3 +1,9 @@
+## 2026-12-11 — R15.3 GPU stable reference
+
+- R566 APK/host unchanged; external GPU R15.3 is the sole recommended package for the tested device.
+- 15/15 functional workloads passed on ARM64, x64 and x86; corrected diagnostic process capture on Windows PowerShell 5.1.
+- Older GPU packages superseded, retained for reproducible builds and recovery. Fresh R15.3 EXE install and rollback pending.
+
 # Changelog
 
 ## 2026-12-11 — R13 Unified Windows driver (recommended reference-device package)
