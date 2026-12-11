@@ -2,7 +2,7 @@
 
 ![DroidVM Logo](app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp)
 
-[简体中文](README.zh.md) | [English](README.md)
+[简体中文](README.zh.md) | [English](README.en.md) | [Português](README.md)
 
 支持多种 Hypervisor 的 Android 虚拟机管理器，包括高通 Gunyah、联发科 GenieZone 和 Linux KVM。
 
@@ -80,3 +80,9 @@ git submodule update --init --recursive
 ## 许可证
 
 本项目基于 **GNU 通用公共许可证 v3.0** 发布。详见 [LICENSE.txt](LICENSE.txt)。
+
+## 本分支最新实验版（2026-12-11）
+
+REDMAGIC 10S Pro / Adreno 830：R566 APK + R13 宿主 + R13 Unified Windows ARM64 驱动（20.15.3.0）。已通过原生 ARM64 OpenCL（256/256）、桌面 OpenGL WGL、GLES1.1 和 GLES2 测试；ES 3.2 为驱动报告版本，非完整一致性认证。x64/x86 尚未验证。APK 未重新编译，请勿使用内置旧 R12 安装盘。
+
+- [R13 QCOW2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r13-unified-native-candidate/Windows-GPU-R13-Unified.qcow2) · [Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/r13-unified-native-candidate/DroidVM-GPU-Setup.exe) · [安装教程（英文）](docs/INSTALLATION.en.md) · [测试记录](https://github.com/K9T7/droidvm-gpu-build/blob/gpu-3d-build/docs/VALIDATION-R13.md) · [R12.2 恢复](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry)
