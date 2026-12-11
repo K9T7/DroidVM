@@ -1,0 +1,44 @@
+name: Publish validated R13 Unified auxiliary disk
+on:
+  push:
+    branches: [universal]
+    paths: ['.github/workflows/publish-r13-disk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-r566-reference
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: r566-reference-runtime
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact validated disk and publish without replacing older assets
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = K9T7/DroidVM
+          r=repos/K9T7/droidvm-gpu-build/releases/tags/r13-unified-native-candidate
+          test "$(gh api "$r" --jq '.assets[] | select(.name=="Windows-GPU-R13-Unified.qcow2") | .digest')" = sha256:3343ea663507e209944be0faab36af48a186720ed2a4eceaf30d8da9a314df3f
+          test "$(gh api repos/$GITHUB_REPOSITORY/releases/tags/$TAG --jq '.assets[] | select(.name=="DroidVM-R566-R13-reference.apk") | .digest')" = sha256:62666974f5eb94cf0b2ff23d4bc140bc2e174f2c3b61e0fba700986bcb89cceb
+          mkdir -p dist /tmp/r13-published
+          gh release download r13-unified-native-candidate -R K9T7/droidvm-gpu-build -p Windows-GPU-R13-Unified.qcow2 -D dist
+          (cd dist && echo '3343ea663507e209944be0faab36af48a186720ed2a4eceaf30d8da9a314df3f  Windows-GPU-R13-Unified.qcow2' | sha256sum -c - && sha256sum Windows-GPU-R13-Unified.qcow2 > Windows-GPU-R13-Unified.sha256)
+          for name in Windows-GPU-R13-Unified.qcow2 Windows-GPU-R13-Unified.sha256; do
+            want="sha256:$(sha256sum "dist/$name" | cut -d' ' -f1)"
+            actual=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq ".assets[] | select(.name==\"$name\") | .digest")
+            if [ -z "$actual" ]; then
+              gh release upload "$TAG" "dist/$name" -R "$GITHUB_REPOSITORY"
+            elif [ "$actual" != "$want" ]; then
+              echo "Unexpected existing digest: $name $actual" >&2; exit 1
+            fi
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$name" -D /tmp/r13-published
+            cmp "dist/$name" "/tmp/r13-published/$name"
+          done
+          (cd /tmp/r13-published && sha256sum -c Windows-GPU-R13-Unified.sha256)
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --title 'DroidVM Universal R566 | R13 host + R13 Unified GPU' --prerelease --notes-file docs/RELEASE-R566.md

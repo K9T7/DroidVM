@@ -48,4 +48,4 @@ jobs:
             cmp "dist/$name" "/tmp/r12-published/$name"
           done
           (cd /tmp/r12-published && sha256sum -c Windows-GPU-R12.sha256)
-          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --title 'DroidVM Universal R566 | R13 + R12.2 installer' --notes-file docs/RELEASE-R566.md
+          # Historical recovery asset only; current notes managed by publish-r13-disk.yml.

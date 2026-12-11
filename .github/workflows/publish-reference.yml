@@ -56,4 +56,4 @@ jobs:
           if [ -n "$old" ]; then
             gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$old"
           fi
-          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --title 'DroidVM Universal R566 | R13 Reference' --prerelease --notes-file docs/RELEASE-R566.md
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --title 'DroidVM Universal R566 | R13 host + R13 Unified GPU' --prerelease --notes-file docs/RELEASE-R566.md
