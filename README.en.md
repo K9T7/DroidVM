@@ -1,83 +1,68 @@
-# DroidVM Universal | R566 + R13 host + R13 Unified GPU
+<h1 align="center">DroidVM Universal</h1>
+<p align="center"><strong>Windows ARM64 on Android, with hardware graphics acceleration</strong></p>
+<p align="center"><a href="README.md">Português</a> · English · <a href="README.zh.md">简体中文</a></p>
+<p align="center"><img alt="Android 13+" src="https://img.shields.io/badge/Android-13%2B-3DDC84?style=flat-square"> <img alt="Windows ARM64" src="https://img.shields.io/badge/Windows-ARM64-0078D4?style=flat-square"> <img alt="Adreno 830" src="https://img.shields.io/badge/GPU-Adreno%20830-CC3333?style=flat-square"> <img alt="Experimental" src="https://img.shields.io/badge/Status-Experimental-E5A000?style=flat-square"></p>
 
-> **Recommended reference-device setup: R566 APK + R13 host + external R13 Unified Windows driver (20.15.3.0).** Installation and all four installed native probes passed on REDMAGIC 10S Pro on 2026-12-11: system OpenCL 256/256, desktop WGL, GLES1.1 and GLES2 via Zink/Turnip. Experimental prerelease, not WHQL. Use the external R13 Unified download instead of the old embedded R12.
+An unofficial [DroidVM](https://github.com/Droid-VM/DroidVM) fork focused on graphics integration for Windows ARM64 virtual machines. The reference build was tested on **REDMAGIC 10S Pro**, with Adreno 830, Gunyah and Crosvm.
 
-Unofficial Android VM manager fork with experimental Windows ARM64 Adreno 830 graphics integration.
+<p align="center"><img src="docs/media/2026-12-09/vulkan-cube-adreno830.webp" alt="Vulkan Cube rendered on Adreno 830 inside Windows 11 ARM64 on REDMAGIC 10S Pro" width="760"></p>
+<p align="center"><sub>Real R12.2 Vulkan demonstration · <a href="docs/media/2026-12-09/vulkan-cube-demo.mp4">Watch video</a> · <a href="docs/GPU-VALIDATION.md#media-evidence">Full gallery</a></sub></p>
 
-[Português (Brasil)](README.md) | [Upstream DroidVM](https://github.com/Droid-VM/DroidVM) | [Credits](docs/CREDITS.md)
+## Download
 
-## Recommended build
+**Recommended reference-device build — R566 + GPU R13 Unified**  
+Windows driver **20.15.3.0** · Validated 2026-12-11
 
-- [Direct APK download](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/DroidVM-R566-R13-reference.apk)
-- [Build provenance](https://github.com/K9T7/DroidVM/actions/runs/48192759768) (use the permanent release APK above)
-- [R12.2 rollback package](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry) · [R12.1 historical package](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-installer-fix1)
-- [Release files](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime): select only `DroidVM-R566-R13-reference.apk` with `SHA256SUMS.txt`; the runtime archive is a build input.
-- [R13 Unified offline auxiliary disk (QCOW2)](https://github.com/K9T7/droidvm-gpu-build/releases/download/r13-unified-native-candidate/Windows-GPU-R13-Unified.qcow2) · [SHA-256](https://github.com/K9T7/droidvm-gpu-build/releases/download/r13-unified-native-candidate/SHA256SUMS.txt)
-- [R13 Unified Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/r13-unified-native-candidate/DroidVM-GPU-Setup.exe)
-- [ARM64 pixel test executable](https://github.com/K9T7/droidvm-gpu-build/releases/download/a830-gpu-test-v1/A830-GPU-Test.exe)
+| Step | File |
+| :--- | :--- |
+| 1. Install the Android app | **[Download APK R566](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/DroidVM-R566-R13-reference.apk)** |
+| 2. Install the driver inside Windows | **[Download GPU R13 Unified (.qcow2)](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R13-Unified.qcow2)** |
 
-Based on official 0.0.6.r566.g54005d71 with the reference device's R13 host binaries and wrapper, and the original R12 guest disk (superseded by the external R13 Unified download). Package `cn.classfun.droidvr`. The owner of a REDMAGIC 10S Pro confirmed VM boot and internet via a newly created gVisor bridge. Native GL/GLES/CL integration is now validated; rendering coverage and performance measurements remain incomplete. No other devices are validated.
+If Windows has internet access, use [Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/r13-unified-native-candidate/DroidVM-GPU-Setup.exe) instead of the QCOW2. Both install the same driver; no separate R13.1 install is needed.
 
-## Demonstration and performance
+[Release files](https://github.com/K9T7/DroidVM/releases/tag/r566-reference-runtime) · [APK](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/SHA256SUMS.txt) and [QCOW2](https://github.com/K9T7/DroidVM/releases/download/r566-reference-runtime/Windows-GPU-R13-Unified.sha256) checksums · [R12.2 recovery](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r12-vulkan-fix2-retry)
 
-**Windows 11 ARM64 on REDMAGIC 10S Pro · Adreno 830 · Gunyah · Crosvm R13**
+> The APK still embeds the old R12 installer. **Use the external driver above**, not the Graphics Center export. Existing R566 users do not need to reinstall the APK.
 
-Vulkan 1.4.358 via Mesa Turnip: automatic instance creation, Adreno enumeration and Vulkan Cube rendering demonstrated on R12.2. The supplied clip shows animation, not completion of 10,000 frames.
+## Installation
 
-| WebGL Aquarium — 720p | Observed FPS |
-|---|---:|
-| 100 fish | 59 |
-| 1,000 fish | 59 |
-| 5,000 fish | 43 |
-| 10,000 fish | 22 |
+**Requirements:** ARM64 Android 13+, root, supported hardware virtualization/kernel, and Windows 11 ARM64. No Windows image is included.
 
-Screenshots taken before R12.2 on 2026-12-09. Values are displayed FPS at capture, not controlled averages. Edge reports hardware-accelerated WebGL, WebGPU and compositing; the exact backend was not captured.
+1. Shut down the VM and back up its boot disk, UEFI and configuration. Stop the official daemon before running the fork.
+2. Install the APK, import your Windows disk and configure the VM. For internet, create a uniquely named gVisor bridge with NAT and DHCP.
+3. With the VM off, select **SimpleFB** and attach the GPU QCOW2 as a secondary disk.
+4. Boot Windows, open **WINGPU_R13** and run **DroidVM-GPU-Setup.exe** as administrator.
+5. Fully shut down Windows. Enable **VirtIO GPU / Native Context DRM-KGSL**, then boot again.
 
-<!-- MEDIA-GALLERY -->
-![Vulkan Cube on Adreno 830 — R12.2](docs/media/2026-12-09/vulkan-cube-adreno830.webp)
+**[Full installation guide →](docs/INSTALLATION.en.md)** — Windows setup, upgrade, tests and recovery. Roll back any permanently registered R13.1 sidecar before installing the unified package.
 
-**[Demo video — Vulkan Cube (8 s)](docs/media/2026-12-09/vulkan-cube-demo.mp4)** · [MP4 download](https://raw.githubusercontent.com/K9T7/DroidVM/universal/docs/media/2026-12-09/vulkan-cube-demo.mp4)
+## What works
 
-### Test gallery
+| Feature | Evidence |
+| :--- | :--- |
+| Windows 11 ARM64 and internet | Confirmed on the reference device |
+| Desktop OpenGL (WGL) | ✅ R13: Zink/Turnip through system OpenGL32.dll |
+| OpenGL ES 1.1 and 2 / EGL 1.4 | ✅ R13: draw, readback and swap; ES 3.2 reported |
+| OpenCL | ✅ R13: automatic discovery and compute 256/256 |
+| Vulkan | ✅ R12.2: Vulkan 1.4.358 and cube; backend confirmed in R13 |
+| Direct3D 11 / Direct2D | ✅ R12.1: pixel tests; R13 retest pending |
+| Direct3D 12 | ⚠️ R12.2: device creation FL 11_0/11_1; rendering pending |
+| x64/x86 applications, games and other GPUs | Under investigation |
 
-| Windows 11 | DxDiag R12.1 |
-|---|---|
-| ![Desktop](docs/media/2026-12-09/windows-desktop.webp) | ![DxDiag](docs/media/2026-12-09/dxdiag-r12.1.webp) |
+R13 Unified passed **all four installed native API probes**. Experimental test-signed driver (not WHQL); not a full API certification or general game compatibility claim.
 
-| 100 fish · 59 FPS | 1,000 fish · 59 FPS |
-|---|---|
-| ![100 fish](docs/media/2026-12-09/webgl-100-fish-59fps.webp) | ![1,000 fish](docs/media/2026-12-09/webgl-1000-fish-59fps.webp) |
+[GPU validation and performance](docs/GPU-VALIDATION.md) · [R13 validation logs](https://github.com/K9T7/droidvm-gpu-build/blob/gpu-3d-build/docs/VALIDATION-R13.md)
 
-| 5,000 fish · 43 FPS | 10,000 fish · 22 FPS |
-|---|---|
-| ![5,000 fish](docs/media/2026-12-09/webgl-5000-fish-43fps.webp) | ![10,000 fish](docs/media/2026-12-09/webgl-10000-fish-22fps.webp) |
+## Documentation and development
 
-[Edge GPU status](docs/media/2026-12-09/edge-gpu-status.webp) · [SHA-256](docs/media/2026-12-09/SHA256SUMS.txt)
-<!-- MEDIA-GALLERY-END -->
+| | |
+| :--- | :--- |
+| 📖 [Documentation hub](docs/README.md) | Guides, diagnostics, gallery and roadmap |
+| 🧩 [Graphics driver](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r13-unified-native-candidate) | R13 Unified package and source |
+| 🔧 [Technical reference](docs/REFERENCE-R566.md) | Builds, hashes and exact revisions |
+| 📝 [Changelog](CHANGELOG.md) | Development history |
+| 🐞 [Issues](https://github.com/K9T7/DroidVM/issues) | Report a problem |
 
-## GPU validation
+---
 
-| Test | Result |
-|---|---|
-| Direct3D 11 / Direct2D (R12.1) | Pixel correctness tests passed |
-| Vulkan (R12.2) | Automatic ICD discovery, GPU enumeration and Vulkan Cube rendering demonstrated |
-| Direct3D 12 (R12.2) | Default adapter device creation passed at 11_0 and 11_1; rendering pending |
-| R13 Unified | Installed and booted, 20.15.3.0, Status OK |
-| Desktop OpenGL (R13) | System WGL / Zink, correct pixel and no GL error |
-| GLES1.1 and GLES2 (R13) | Hardware rendering, readback and swap passed; ES 3.2 reported |
-| OpenCL (R13) | Automatic system loader discovery, 256/256 compute values |
-| x64/x86 graphics / full conformance | Pending |
-
-[Detailed GPU validation, methodology and limitations](docs/GPU-VALIDATION.md). Preliminary FPS observations are recorded above; standardized scores, averages and sustained stability remain pending.
-
-## Quick start
-
-Back up the VM and shut it down. Stop the official daemon before running the fork. Install the R566 APK, complete setup, and create a gVisor bridge using a unique bridge name (e.g. dvbr13), NAT and DHCP. Start the network before attaching it to the VM. If start admission fails, test without a NIC and recreate the network separately. Never attach the same writable boot disk to two live VMs.
-
-If the guest already runs 20.15.3.0 successfully, do not reinstall. Upgrade R12/R12.1/R12.2 to R13 Unified using the following steps; back up first and keep the previous package for rollback. No separate R13.1 installation required; roll back any permanently installed R13.1 sidecar first. For installation or upgrade, temporarily disable VirtIO GPU and boot SimpleFB. If the guest has internet, open its Windows browser and download [Setup.exe](https://github.com/K9T7/droidvm-gpu-build/releases/download/r13-unified-native-candidate/DroidVM-GPU-Setup.exe); run it as administrator. Otherwise, download [Windows-GPU-R13-Unified.qcow2](https://github.com/K9T7/droidvm-gpu-build/releases/download/r13-unified-native-candidate/Windows-GPU-R13-Unified.qcow2) on Android. Import the downloaded Windows-GPU-R13-Unified.qcow2 into Disks and attach it as a secondary disk while the VM is off. In Windows open This PC > WINGPU_R13, then run Setup.exe as administrator. Shut down Windows, re-enable VirtIO GPU and the compatible Native Context DRM/KGSL backend. See [installation and recovery (Portuguese)](docs/INSTALLATION.md) and the [English walkthrough](docs/INSTALLATION.en.md).
-
-Android 13+ ARM64, root and supported hardware virtualization required. Windows is not included. Development signing is not compatible with official app updates.
-
-[Exact R13 source](https://github.com/K9T7/droidvm-gpu-build/tree/50c0c1a98937b3b7277038cc73a3a118656b00d1) | [R13 CI](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48685383341) | [R13 test record](https://github.com/K9T7/droidvm-gpu-build/blob/gpu-3d-build/docs/VALIDATION-R13.md) | [Technical reference](docs/REFERENCE-R566.md) | [Changelog](CHANGELOG.md) | [Build workflow](.github/workflows/build.yml) | [Issues](https://github.com/K9T7/DroidVM/issues)
-
-Original copyright and licenses preserved. [GPL license](LICENSE.txt), [licensing details](LICENSING.md), [upstream credits](docs/CREDITS.md).
+Independent fork building on the work of the [original DroidVM](https://github.com/Droid-VM/DroidVM) developers and crosvm, Mesa, VirtIO and clvk communities. [Full credits](docs/CREDITS.md) · [GPL-3.0-or-later](LICENSE.txt) · [Licensing](LICENSING.md).
