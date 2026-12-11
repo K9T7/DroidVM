@@ -49,9 +49,9 @@ If Windows has internet access, use [Setup.exe](https://github.com/K9T7/droidvm-
 | Direct3D 12 | ⚠️ R12.2 FL 11_0/11_1 device creation; rendering pending |
 | Games, sustained performance and other GPUs | Under investigation |
 
-R15.3 passed **15/15 tests**, all exit code zero, on the identical R15.1 driver installed in a clean VM. Test-signed, not WHQL; fresh R15.3 EXE installation, rollback and full API conformance remain unverified. Older versions are superseded for normal use, retained for history and reproducibility.
+R15.3 passed **15/15 tests**, all exit code zero, on two separate VMs on the same device: first on the identical R15.1 driver, then after a fresh R15.3 installation. Test-signed, not WHQL; rollback, prolonged stability and full API conformance remain unverified. Older versions are superseded for normal use, retained for history and reproducibility.
 
-[GPU validation and performance](docs/GPU-VALIDATION.md) · [R15.3 validation](https://github.com/K9T7/droidvm-gpu-build/blob/184e0c3ef6d6327d57a7b82df17b6123aea21026/docs/VALIDATION-R15.3.md)
+[GPU validation and performance](docs/GPU-VALIDATION.md) · [R15.3 validation](https://github.com/K9T7/droidvm-gpu-build/blob/e9c7ff44e96f1df8cd005ae6750a4aa8e45bc7c1/docs/VALIDATION-R15.3.md)
 
 ## Documentation and development
 

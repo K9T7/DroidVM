@@ -48,8 +48,8 @@ Windows 内可联网时，可直接使用 [Setup.exe](https://github.com/K9T7/dr
 | D3D12 | ⚠️ R12.2 FL 11_0/11_1 创建设备；渲染待测 |
 | 游戏、持续性能及其他 GPU | 待验证 |
 
-R15.3 为参考设备推荐稳定版本；在全新虚拟机安装的相同 R15.1 驱动上完成 **15/15** 测试，退出码均为 0。测试签名，非 WHQL。R15.3 安装程序全新安装、回滚和完整 API 一致性仍待验证。
+R15.3 为参考设备推荐稳定版本；在同一参考设备的两台独立虚拟机上均完成 **15/15** 测试，退出码均为 0：首次使用相同 R15.1 驱动，第二次全新安装 R15.3。测试签名，非 WHQL。回滚、长期稳定性和完整 API 一致性仍待验证。
 
-[详细验证](docs/GPU-VALIDATION.md) · [R15.3 日志](https://github.com/K9T7/droidvm-gpu-build/blob/184e0c3ef6d6327d57a7b82df17b6123aea21026/docs/VALIDATION-R15.3.md) · [文档中心](docs/README.md) · [技术参考](docs/REFERENCE-R566.md) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/K9T7/DroidVM/issues)
+[详细验证](docs/GPU-VALIDATION.md) · [R15.3 日志](https://github.com/K9T7/droidvm-gpu-build/blob/e9c7ff44e96f1df8cd005ae6750a4aa8e45bc7c1/docs/VALIDATION-R15.3.md) · [文档中心](docs/README.md) · [技术参考](docs/REFERENCE-R566.md) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/K9T7/DroidVM/issues)
 
 原始 DroidVM 及相关项目的贡献者与许可证均予保留。[致谢](docs/CREDITS.md) · [GPL](LICENSE.txt) · [许可说明](LICENSING.md)。
