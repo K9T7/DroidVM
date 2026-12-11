@@ -2,7 +2,19 @@
 
 Test records dated 2026-12-09 and 2026-12-11 (reference device only). User-reported execution results, not independent laboratory certification. Functional validation and preliminary browser FPS observations; not a standardized performance benchmark.
 
-## Latest milestone — R13 Unified (2026-12-11)
+## Latest milestone — R15.3 Unified (2026-12-11)
+
+Driver 20.15.5.0, all 15 workloads PASS EXIT_CODE=0 on reference device. R15.1 clean VM installation followed by R15.3 diagnostics on identical signed driver. Vulkan and OpenCL system loader identity, GPU work and readback 256/256 each architecture; system WGL hardware Zink/Turnip RGBA readback; private installed EGL/GLES1/2 draw and swap. ES 3.2 reported, not conformance. [Full evidence](https://github.com/K9T7/droidvm-gpu-build/blob/184e0c3ef6d6327d57a7b82df17b6123aea21026/docs/VALIDATION-R15.3.md) · [Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r15.3-unified-validation). Fresh R15.3 installer, rollback, sustained stability and current D3D pending.
+
+| API | ARM64 | x64 | x86 |
+|---|---|---|---|
+| Vulkan | PASS | PASS | PASS |
+| OpenCL | PASS | PASS | PASS |
+| WGL | PASS | PASS | PASS |
+| GLES1 | PASS | PASS | PASS |
+| GLES2 | PASS | PASS | PASS |
+
+## Historical milestone — R13 Unified (2026-12-11)
 
 Driver 20.15.3.0, Qualcomm Adreno 830 (DroidVM, unofficial build), Status OK. Unified installation and boot confirmed on the reference device. Native ARM64 probes used the active DriverStore package, not the isolated test disk. [Release](https://github.com/K9T7/droidvm-gpu-build/releases/tag/r13-unified-native-candidate) · [Exact source](https://github.com/K9T7/droidvm-gpu-build/tree/50c0c1a98937b3b7277038cc73a3a118656b00d1) · [CI](https://github.com/K9T7/droidvm-gpu-build/actions/runs/48685383341) · [Detailed log excerpts](https://github.com/K9T7/droidvm-gpu-build/blob/gpu-3d-build/docs/VALIDATION-R13.md).
 
@@ -120,8 +132,8 @@ User screenshots from 19:35–19:37 on 2026-12-09, before the R12.2 Vulkan valid
 
 ### Next validation steps
 
-Repeat standalone Vulkan and D3D11 tests on R13; explicitly select the Adreno adapter for D3D12 rendering tests, measure desktop GL maximum version, test x64/x86 applications, rollback, sustained frame times and thermals, and repeat WebGL with controlled settings.
+Repeat D3D11 tests on R15.3; explicitly select the Adreno adapter for D3D12 rendering tests, measure desktop GL maximum version, test x64/x86 applications, rollback, sustained frame times and thermals, and repeat WebGL with controlled settings.
 
 ## Scope
 
-The R566 APK and original runtime archive are unchanged. R13 Unified is the recommended experimental external package; R12.2 and R12.1 are retained for recovery. Functional probe results are not certification. Personal identifiers from the original DxDiag are omitted.
+The R566 APK and original runtime archive are unchanged. R15.3 Unified is the stable reference package for the tested device; earlier packages are superseded and retained for reproducibility/recovery. Functional probe results are not certification. Personal identifiers from the original DxDiag are omitted.
